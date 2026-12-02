@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@source not "../.next";
+
+:root {
+  /* Light theme, clean paper background */
+  --paper: 0 0% 100%;
+  --surface: 210 35% 97%;
+  --surface-2: 210 28% 94%;
+  --ink: 192 38% 9%;
+  --muted: 192 9% 37%;
+  --line: 215 22% 88%;
+
+  --brand: 176 78% 23%;
+  --brand-foreground: 0 0% 100%;
+  --brand-2: 188 72% 30%;
+  --accent: 40 66% 48%;
+  --accent-foreground: 35 72% 27%;
+  --teal: 172 66% 36%;
+
+  --glass-bg: 0 0% 100%;
+  --glass-bg-alpha: 0.6;
+  --glass-border-alpha: 0.7;
+  --glass-shadow: 224 47% 8%;
+
+  --aurora-1: var(--brand);
+  --aurora-2: var(--brand-2);
+  --aurora-3: var(--teal);
+}
+
+@theme {
+  --color-ink: hsl(var(--ink));
+  --color-paper: hsl(var(--paper));
+  --color-surface: hsl(var(--surface));
+  --color-surface2: hsl(var(--surface-2));
+  --color-muted: hsl(var(--muted));
+  --color-line: hsl(var(--line));
+  --color-brand: hsl(var(--brand));
+  --color-brand-foreground: hsl(var(--brand-foreground));
+  --color-brand2: hsl(var(--brand-2));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-teal: hsl(var(--teal));
+
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+
+  --shadow-glow: 0 24px 70px -28px hsl(var(--brand) / 0.5);
+  --shadow-card: 0 1px 0 hsl(var(--ink) / 0.03), 0 14px 34px -28px hsl(var(--ink) / 0.28);
+  --shadow-ring: 0 0 0 1px hsl(var(--line));
+  --shadow-glass-lg: 0 40px 90px -40px hsl(var(--glass-shadow) / 0.65);
+
+  --radius-4xl: 1.25rem;
+  --radius-5xl: 1.5rem;
+
+  --background-image-grid-light: linear-gradient(hsl(var(--line)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--line)) 1px, transparent 1px);
+  --background-image-brand-gradient: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 100%);
+  --background-image-aurora-gradient: linear-gradient(100deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 45%, hsl(var(--teal)) 100%);
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-spin-slow: spin-slow 14s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(0.6deg); }
+  }
+  @keyframes pulse-ring {
+    0% { opacity: 0.55; }
+    100% { opacity: 0; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+}
+
+.dark {
+  /* Dark theme, deep navy rather than pure black */
+  --paper: 192 32% 5.5%;
+  --surface: 192 27% 8%;
+  --surface-2: 192 23% 11%;
+  --ink: 150 22% 96%;
+  --muted: 170 10% 69%;
+  --line: 192 18% 16%;
+
+  --brand: 172 60% 52%;
+  --brand-foreground: 192 32% 5.5%;
+  --brand-2: 188 68% 56%;
+  --accent: 42 82% 62%;
+  --accent-foreground: 42 82% 68%;
+  --teal: 170 66% 56%;
+
+  --glass-bg: 192 28% 11%;
+  --glass-bg-alpha: 0.45;
+  --glass-border-alpha: 0.14;
+  --glass-shadow: 230 60% 2%;
+}
+
+* { border-color: hsl(var(--line)); }
+h1, .font-display { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.022em; font-optical-sizing: auto; }
+h1 { line-height: 1.04; }
+html { scroll-behavior: smooth; }
+html, body { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 3px; }
+:target { scroll-margin-top: 6rem; }
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: hsl(var(--paper));
+  background-image:
+    radial-gradient(ellipse at 12% 0%, hsl(218 48% 22% / 0.055), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, hsl(var(--teal) / 0.035), transparent 30rem);
+  background-attachment: fixed;
+  color: hsl(var(--ink));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: hsl(var(--brand) / .28); color: hsl(var(--ink)); }
+
+/* subtle grain for premium depth, à la Linear/Stripe */
+.grain { position: relative; }
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  .container { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
+  .section { @apply py-16 sm:py-24 lg:py-28; }
+
+  .eyebrow { @apply inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.01em] text-brand; }
+  .eyebrow::before { content: ""; @apply h-px w-7 bg-brand; }
+
+  .card-surface { @apply rounded-4xl border border-line bg-paper shadow-card; }
+
+  /* Hides the scrollbar on horizontally-swipeable strips (category tabs, etc.)
+     while keeping them fully scrollable, for a cleaner native-feeling mobile UI. */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Glassmorphism, tuned per theme via the CSS vars above */
+  .glass {
+    background-color: hsl(var(--glass-bg) / var(--glass-bg-alpha));
+    border: 1px solid hsl(var(--ink) / calc(var(--glass-border-alpha) * 0.1));
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.06) inset, 0 24px 60px -30px hsl(var(--glass-shadow) / 0.55);
+  }
+  .dark .glass { border-color: hsl(0 0% 100% / 0.08); }
+  .glass-strong {
+    background-color: hsl(var(--glass-bg) / calc(var(--glass-bg-alpha) + 0.18));
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  .bg-grid { background-image: linear-gradient(hsl(var(--line)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--line)) 1px, transparent 1px); background-size: 44px 44px; }
+  .bg-dot-grid { background-image: radial-gradient(hsl(var(--ink) / 0.09) 1px, transparent 1px); background-size: 22px 22px; }
+
+  .text-gradient { @apply bg-brand-gradient bg-clip-text text-transparent; }
+  .text-gradient-aurora {
+    background-image: linear-gradient(100deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 45%, hsl(var(--teal)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ---------- Aurora background ---------- */
+.aurora-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -10;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.dark .aurora-blob { opacity: 0.42; filter: blur(84px); }
+.aurora-blob--a { background: hsl(var(--aurora-1) / 0.55); animation: aurora-drift-a 22s ease-in-out infinite; }
+.aurora-blob--b { background: hsl(var(--aurora-2) / 0.5); animation: aurora-drift-b 26s ease-in-out infinite; }
+.aurora-blob--c { background: hsl(var(--aurora-3) / 0.4); animation: aurora-drift-c 30s ease-in-out infinite; }
+
+/* Lighter blur on small screens: keeps scrolling smooth on mid/low-end phones,
+   where three continuously-animating heavy blur filters are the most common
+   cause of visible scroll jank. */
+@media (max-width: 640px) {
+  .aurora-blob { filter: blur(36px); }
+  .dark .aurora-blob { filter: blur(42px); }
+}
+
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(6%, 8%) scale(1.08); }
+  66% { transform: translate(-4%, 4%) scale(0.96); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-8%, 6%) scale(1.05); }
+  70% { transform: translate(5%, -6%) scale(0.98); }
+}
+@keyframes aurora-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(7%, -5%) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+/* Comfortable touch targets for text links and small buttons on phones. */
+@media (max-width: 767px) {
+  footer a,
+  main a.inline-flex,
+  main button.inline-flex.text-sm {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

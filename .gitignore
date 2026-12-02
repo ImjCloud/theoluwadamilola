@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+*.pre-git-backup
+*.pre-git-backup.*
+
+# Local-only source documents awaiting private Supabase migration
+private-migration/*.pdf
+
+# Private source documents and local backups
+private-migration/
+*.bak
+
+# Backup and temporary files
+*.bak*
+*.backup*
+*.tsbuildinfo

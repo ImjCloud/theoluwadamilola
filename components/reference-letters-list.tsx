@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { FileText, Mail } from "lucide-react";
+export function ReferenceLettersList(){return <div className="mb-12 rounded-3xl border border-line bg-surface p-6"><div className="flex items-start gap-3"><FileText className="mt-1 text-brand" size={20}/><div><h2 className="font-semibold text-ink">Reference documents are shared securely</h2><p className="mt-2 text-sm leading-6 text-muted">Available documents are delivered through an email-gated private link. This page does not expose direct storage URLs.</p><Link href="/downloads/#gated-documents" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"><Mail size={15}/> Request a document</Link></div></div></div>}
