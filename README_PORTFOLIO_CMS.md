@@ -1,68 +1,124 @@
-# Portfolio CMS and secure administration
+# Portfolio CMS - Administration and Operations
 
-## Admin authentication
+## 1. Purpose
 
-All `/admin/*` pages use the same single-owner login. The password is checked server-side and exchanged for a signed, eight-hour `HttpOnly`, `Secure` (production), `SameSite=Strict` cookie. The browser no longer stores or sends `ADMIN_SECRET` in `sessionStorage` or request headers. Unsafe admin API requests require a same-origin `Origin` header. Login attempts are throttled in-process (five failures per 15-minute window); use the hosting provider's WAF/rate-limiting feature for a durable cross-instance limit. This is a single-owner gate, not multi-user identity management or an identity provider.
+This guide describes the portfolio administration workspaces, authentication model, data dependencies and operational boundaries.
 
-Use a strong random `ADMIN_SECRET` of at least 32 random bytes. Rotate it by changing the deployment environment variable; existing signed sessions then become invalid. Never add the secret or Supabase service key to source control, client-side variables, screenshots or public HTML.
+Administrative pages are intended for the site owner.
 
-## Admin workspaces
+## 2. Administrative workspaces
 
-- `/admin/content` — certificates, skills, experience, awards and publications, with supporting uploads.
-- `/admin/projects` — database-backed project records, draft/publish state, media uploads and project version history/restore.
-- `/admin/media` — browse uploaded assets across private Storage buckets, preview via short-lived signed URLs, upload project media and remove unreferenced project-media files. Profile evidence and reference-letter deletion stays in its record-specific editor to protect listings.
-- `/admin/site` — homepage, About, Education, Services, Contact, navigation labels/order for the five existing permitted routes and global SEO/social content. The navigation CMS is connected to the public site header; only existing permitted routes can be used. The global design system remains code-managed.
-- `/admin/references` — reference-letter file management.
-- `/admin/testimonials` — testimonial moderation.
+| Workspace | Purpose |
+|---|---|
+| `/admin/content` | Manage certificates, skills, experience, awards and publications |
+| `/admin/projects` | Manage project records, drafts, publication and project history |
+| `/admin/media` | Manage supported media assets and previews |
+| `/admin/site` | Manage profile, homepage, education, services, contact, navigation and SEO content |
+| `/admin/references` | Manage professional reference content |
+| `/admin/testimonials` | Manage testimonial records |
+| `/admin/downloads` | Manage the private document catalogue and delivery activity |
+| `/admin/evidence` | Evidence-register workspace, subject to its migration and access verification |
 
-The site editor keeps the last 30 revisions per content key in its history view. Restoring a revision first snapshots the current version, restores the selected payload and publication state, and writes an audit event. Project records now snapshot the previous payload before updates and support restoring a saved version. Profile evidence records still do not have a revision/rollback workflow.
+Available controls depend on the configured services and database schema.
 
-## Supabase setup
+## 3. Authentication and access
 
-The project already uses Supabase REST and Storage directly; no Supabase SDK dependency is required. Copy `.env.example` to a local `.env.local` for local development and configure the same values as server-side environment variables in the chosen host:
+The administrative area uses a single-owner authentication model.
+
+The current implementation includes:
+
+- Server-side password verification.
+- Signed, HTTP-only session cookies.
+- Secure cookies in production.
+- An eight-hour session lifetime.
+- Same-origin checks for unsafe API requests.
+- An in-process login throttle.
+
+The login throttle is not shared across serverless instances. Configure hosting-provider rate limiting or a WAF for durable protection.
+
+This is a single-owner access gate, not an organisation-wide SSO system.
+
+Set `ADMIN_SECRET` to a strong random value of at least 32 bytes. Never commit it or expose it to browser code. Rotating it invalidates existing sessions.
+
+## 4. Environment variables
+
+The application uses Supabase credentials and administrative secrets on the server.
+
+Relevant variables include:
 
 - `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (only where public client operations require it)
-- `SUPABASE_SERVICE_ROLE_KEY` (server-side only; never `NEXT_PUBLIC_`)
-- `ADMIN_SECRET` (long random value)
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `ADMIN_SECRET`
+- `NEXT_PUBLIC_SITE_URL`
 
-Run `supabase-portfolio-projects.sql` in the existing Supabase project's SQL editor. The migration is written with `IF NOT EXISTS`/upsert statements for repeatability; review it against any existing custom schema before applying. It creates private project/content/revision/audit tables, including project case-study history and audit records, and ensures the `reference-letters` and `content-uploads` Storage buckets are private. Admin APIs and server components use the service role key; never expose it to the browser. The migration has not been executed against the user's Supabase project from this workspace.
+The shared Supabase helpers support newer key names and legacy aliases. The download-delivery implementation still directly requires `SUPABASE_SERVICE_ROLE_KEY`; configure it even if `SUPABASE_SECRET_KEY` is also present.
 
-## Local validation and deployment
+Never use service-role credentials in client-side components.
 
-1. Install the locked dependencies with `npm ci`.
-2. Set the environment variables in `.env.local` (do not commit it).
-3. Apply the SQL migration in Supabase and confirm both Storage buckets are private.
-4. Run `npm run lint` and `npx tsc --noEmit`.
-5. Run `npm run build`, then `npm run start` and test public routes and all five admin workspaces.
-6. Test login, invalid password, cookie expiry, logout, blocked cross-origin mutation, file upload/signed retrieval, draft invisibility, publish visibility, site-content revision restore, project revision restore and safe media deletion.
-7. Deploy the repository to the selected host and configure the same server-side environment variables there. Use a custom domain with HTTPS before using admin tools.
+See `.env.example` for the current configuration template.
 
-Hosting is intentionally provider-neutral at this stage. The project is a Next.js application and should be deployed to a host with Node.js/Next.js runtime support for route handlers, server components and file upload API routes. A static-only export is not suitable for this CMS architecture.
+## 5. Database and storage dependencies
 
-## Current boundaries and evidence rules
+### Gated downloads
 
-- Executive Website Health Dashboard: approved and in operational use since 3 November 2026 (owner-confirmed).
-- Product OS 2.0: in development; do not mark production-ready until runtime, database, security and end-to-end checks are complete.
-- Signal: keep live OAuth, LinkedIn publishing and external provider integrations labelled unverified until tested in the deployed environment.
-- Do not add unsupported business-impact metrics or expose private client records, credentials, personal data or unapproved screenshots in public project content.
-- The CMS is not a full visual website builder. Navigation labels and order are editable for the five permitted existing routes; route creation and the site-wide design system remain source-controlled. The media library provides cross-bucket browsing and preview; record-linked profile evidence and reference letters must be removed through their respective editors. Project history is database-backed after the migration is applied.
+The `supabase-portfolio-downloads.sql` migration has been applied to the intended Supabase project.
 
+The private `portfolio-downloads` bucket is used by the gated document workflow.
 
-## Project and profile editing improvements (16 November 2026)
+### Project CMS
 
-- Project case studies now have a guided editor for title, slug, category, period, role, overview, problem, approach, outcome, evidence headline, tools and deliverables. Advanced JSON remains available for optional structured sections, evidence notes, limitations and custom fields.
-- The project editor includes an editorial draft preview and ordered media management. Uploaded images/documents can be moved up/down in the case-study gallery or removed from the draft before saving. The preview is an editorial preview, not a pixel-perfect public-page renderer.
-- Profile records now create private revision snapshots before updates and deletions. Existing records can view and restore earlier snapshots; the current record is snapshotted before a restore. Run the updated SQL migration to create `portfolio_content_revisions`.
-- Replaced profile evidence objects are retained so earlier revision snapshots do not point to immediately deleted files. Review the private Media Library periodically for orphaned uploads before manual cleanup.
-- Revision restoration currently requires the original profile record to still exist. Deleted profile records are retained as snapshots for reference but do not yet have a one-click recreate action.
+The `supabase-portfolio-projects.sql` migration must be reviewed and its application verified in the intended Supabase project before relying on its project, revision and audit functionality.
 
-- Source-managed starter case studies are now listed in the project editor. Opening one creates a database-backed override on save; existing overrides replace the baseline by slug. Unpublishing an override hides that project from the public list rather than exposing the source baseline.
+Do not treat the migration file's presence in the repository as proof that it has been applied.
 
-- Publishing requires previewing the current draft first. Any subsequent content or media edit clears the preview acknowledgement and requires a fresh preview before publication.
+### Evidence register
 
-## Private evidence register
+The `supabase-portfolio-evidence.sql` migration has not been confirmed as applied.
 
-The restricted evidence register is available at `/admin/evidence/`. It is intentionally separate from public project media and profile uploads. Before use, apply `supabase-portfolio-evidence.sql` to the target Supabase project. This migration creates the evidence metadata/audit tables, enables RLS, revokes direct anon/authenticated access, grants service-role access and provisions the private `portfolio-private-evidence` bucket.
+Do not upload confidential evidence into the evidence workflow until its schema, permissions, storage access and retrieval paths have been verified.
 
-The register supports evidence record creation, private file upload, status/confidentiality updates and admin-only short-lived file preview. Files are limited to 20MB and supported document/image/spreadsheet/text formats. Do not upload sensitive evidence through the general Media Library or public project media. Live database deployment and access-control tests are still required before confidential evidence is uploaded.
+### Other storage buckets
+
+Verify the access policies of `content-uploads` and `reference-letters` in Supabase before using them for private material.
+
+## 6. Content and project management
+
+The CMS supports content editing and project administration.
+
+Where implemented, revision and restoration controls provide a way to recover earlier content or project versions.
+
+Before publishing changes:
+
+1. Review the edited content.
+2. Check supporting media.
+3. Confirm the intended publication state.
+4. Verify the public-facing page after saving.
+5. Confirm that private material is not exposed through public routes.
+
+## 7. Media and evidence security
+
+Do not assume that every media-management route is suitable for confidential evidence.
+
+In particular, the project media retrieval route `/api/projects/media/[name]` is not an administrative authentication boundary for confidential evidence.
+
+Use only verified private storage and authenticated retrieval paths for sensitive supporting documents.
+
+## 8. Operational checks
+
+Before relying on an administrative feature:
+
+- Confirm the relevant Supabase migration is applied.
+- Confirm the required tables and policies exist.
+- Confirm the expected Storage bucket is private.
+- Verify owner authentication.
+- Test upload, preview, update and delete operations.
+- Verify that unauthorised requests are rejected.
+- Confirm that private documents cannot be accessed through public URLs.
+
+## 9. Related documentation
+
+- [Project README](./README.md)
+- [Deployment readiness](./DEPLOYMENT_READINESS.md)
+- [Gated downloads runbook](./docs/GATED_DOWNLOADS_RUNBOOK.md)

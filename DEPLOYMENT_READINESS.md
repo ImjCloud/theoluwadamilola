@@ -1,83 +1,127 @@
-# Portfolio deployment readiness checklist
+# Deployment Readiness
 
-The portfolio is a Next.js application with server-rendered pages, route handlers, private Supabase Storage and server-side database access. Deploy it to a host that supports the Next.js Node.js runtime. A static-only export is not compatible with the admin CMS.
+## Current position
 
-## 1. Local prerequisites
+The portfolio repository is connected to the Vercel project, with `main` as the production branch.
 
-- Node.js 20 or newer (use the current supported LTS release).
-- npm version compatible with the lockfile.
-- Access to the existing Supabase project.
-- A long random `ADMIN_SECRET` (at least 32 random bytes).
+**A production deployment and production smoke-test cycle have not yet been confirmed.**
 
-## 2. Supabase
+The application should not be treated as production-ready until the outstanding configuration, migration and verification steps below are complete.
 
-1. Review `supabase-portfolio-projects.sql` against the existing project's schema.
-2. Run the migration in the Supabase SQL editor.
-3. Confirm these buckets exist and are private:
-   - `content-uploads`
-   - `reference-letters`
-4. Confirm the CMS tables have RLS enabled and are not granted to `anon` or `authenticated`; the application accesses them server-side using the service role.
-5. Never expose `SUPABASE_SERVICE_ROLE_KEY` through a `NEXT_PUBLIC_` variable.
+## 1. Local validation
 
-## 3. Server environment variables
+The following checks passed during the previous local validation cycle:
 
-Configure the following in `.env.local` for local work and in the selected host's encrypted environment-variable settings for deployment:
+| Check | Recorded result |
+|---|---|
+| `npm run lint` | Passed; zero errors and two image-related warnings |
+| `npx tsc --noEmit` | Passed |
+| `npm run build` | Passed |
+| `npm run check:gated` | Passed |
+
+Repeat these checks after any application-code changes before deployment.
+
+## 2. Hosting
+
+- Hosting provider: Vercel
+- Project: `theoluwadamilola`
+- Repository: `ImjCloud/theoluwadamilola`
+- Production branch: `main`
+- Project connection: configured
+- Production deployment: not yet confirmed
+
+No custom domain has been configured. Use the assigned Vercel deployment URL initially, then update `NEXT_PUBLIC_SITE_URL` to the canonical production URL.
+
+## 3. Supabase
+
+The intended Supabase project is configured and its dashboard was confirmed healthy.
+
+| Item | Status |
+|---|---|
+| Supabase project connection | Confirmed |
+| Gated-download SQL migration | Applied |
+| Project CMS migration | Application not confirmed |
+| Evidence-register migration | Application not confirmed |
+| Private document bucket | Used by gated downloads; verify policy before launch |
+
+Verify the outstanding migrations and their RLS and Storage policies before relying on those features.
+
+## 4. Environment variables
+
+Configure the required variables in Vercel for the appropriate deployment environments.
+
+At minimum, review:
 
 - `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (only where a public client operation requires it)
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `ADMIN_SECRET`
+- `NEXT_PUBLIC_SITE_URL`
+- `RESEND_API_KEY`
+- `DOWNLOAD_EMAIL_FROM`
 
-Generate an admin secret locally, for example with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Do not paste it into chat, commit it, or include it in screenshots. Add `.env.local` to no source archive or repository.
+The download-delivery implementation directly requires `SUPABASE_SERVICE_ROLE_KEY`.
 
-## 4. Install and validate
+Keep server-side secrets out of client-side code and source control. Use `.env.example` as the configuration reference.
 
-```bash
-npm ci
-npm run lint
-npx tsc --noEmit
-npm run build
-npm run start
-```
+## 5. Email delivery
 
-Resolve all lint, type and build errors before deploying. A successful syntax-only transpilation is not a substitute for these checks.
+Resend has not yet been configured and verified for production delivery.
 
-## 5. Required smoke tests
+Before activating gated email delivery:
 
-- Public homepage, project pages, recognition, resume/downloads and contact routes load.
-- Invalid admin password is rejected; valid login creates an HttpOnly session cookie.
-- Admin pages remain locked after logout and after the eight-hour session expiry.
-- Cross-origin admin mutations are rejected.
-- Site content can be saved as draft, published, revised and restored.
-- Project records can be created, edited, published, revised and restored.
-- Private media uploads can be listed and previewed through short-lived signed URLs.
-- Project media cannot be deleted while referenced by a project, project revision or site content.
-- Profile evidence and reference letters remain manageable through their dedicated editors.
-- Public pages do not reveal draft project or site-content records.
+1. Configure `RESEND_API_KEY`.
+2. Verify the sending domain with Resend.
+3. Configure `DOWNLOAD_EMAIL_FROM` using the verified sender.
+4. Configure the canonical `NEXT_PUBLIC_SITE_URL`.
+5. Request a document using a real test email address.
+6. Confirm delivery, token validation and successful download.
 
-## 6. Host selection
+A custom domain is not required to begin using the assigned Vercel URL, but the sender domain must satisfy Resend's verification requirements.
 
-Hosting is intentionally undecided. Choose a provider with first-class Next.js App Router support, Node.js route handlers, server environment variables, HTTPS/custom domains and request-body limits that accommodate the existing upload endpoints. Configure the host's WAF or durable rate-limiting feature for `/api/admin/session`; the in-process login throttle is not shared across serverless instances.
+## 6. Private document catalogue
 
-Do not describe the site as production-ready until the Supabase migration has been applied, the full local checks pass, and the deployed smoke tests succeed.
+The current resume has been uploaded successfully.
 
+Four other planned PDF documents remain to be uploaded.
 
-## Additional migration and CMS verification
+Use the `/admin/downloads` workspace and its multi-file upload capability. Confirm each document's title, availability and successful retrieval.
 
-1. Re-run the complete `supabase-portfolio-projects.sql` migration (safe `create if not exists` / `add column if not exists` statements are used) to add `portfolio_content_revisions` and confirm service-role-only access.
-2. Test a project draft: create, preview, save unpublished, confirm it is absent from the public project list, then publish and confirm it appears.
-3. Upload two images and one document to a project, reorder them, save, and confirm the order after reloading the editor.
-4. Update a profile record, confirm a revision appears, restore it, and verify both the restored content and a new pre-restore snapshot. Test replacement of evidence files and confirm older snapshots retain valid file references.
-5. Confirm project and profile record deletion behavior, including revision retention, before using the CMS with important content.
+Keep the local `private-migration` folder out of Git.
 
+## 7. Production smoke tests
 
-## Validation performed for the latest CMS increment
+After deployment, verify:
 
-- TypeScript transpile-only syntax inspection: 88 `.ts` / `.tsx` files scanned; zero syntax diagnostics and zero transpiler crashes. This is not a semantic typecheck.
-- `npm run generate:downloads`: passed.
-- `npm ci --ignore-scripts --no-audit --no-fund` was attempted twice and timed out; an offline retry confirmed at least one package tarball (`zod-validation-error@4.0.2`) is not cached. Dependencies are therefore incomplete in this workspace.
-- `npm run lint` could not run because the ESLint executable is not installed.
-- `npm run build` could not run because the Next.js executable is not installed.
-- No live Supabase connection or migration execution was available in this environment. Apply the SQL and run the deployment smoke tests above before treating the increment as production-verified.
+- Homepage, profile and navigation.
+- Project pages and supporting media.
+- Responsive layouts and browser console.
+- Admin login and logout.
+- Rejection of unauthorised administrative requests.
+- Content and project editing where the required migrations are applied.
+- Private document catalogue.
+- Email request and delivery.
+- Valid, expired and invalid download tokens.
+- Private file delivery and response headers.
+- Rate limiting and failure handling.
+- Contact and testimonial workflows where enabled.
 
-6. Confirm publishing is blocked until the current draft has been previewed, and that any subsequent field or media edit requires a fresh preview.
+Record actual results rather than marking untested features as passed.
+
+## 8. Launch gate
+
+Production launch should wait until:
+
+- [ ] Vercel environment variables are configured.
+- [ ] Supabase migrations required by enabled features are verified.
+- [ ] Storage policies are checked.
+- [ ] Resend is configured if gated email delivery is being launched.
+- [ ] Remaining document uploads are completed or intentionally deferred.
+- [ ] Production deployment succeeds.
+- [ ] Production smoke tests pass.
+- [ ] No secrets or private documents are committed to the repository.
+
+## 9. Operational follow-up
+
+Define a document-retention period, review administrative rate limiting, and periodically verify private Storage policies and email delivery records.

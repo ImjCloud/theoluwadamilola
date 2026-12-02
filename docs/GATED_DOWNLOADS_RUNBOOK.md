@@ -1,50 +1,119 @@
-# Gated downloads runbook
+# Gated Document Delivery - Operations Runbook
 
-## User journey
-1. Visitor selects an active private document and supplies an email.
-2. Visitor explicitly consents to processing needed for delivery and activity records.
-3. Server validates input, checks the request limit, creates a random token, and stores only its SHA-256 hash.
-4. Resend sends the claim URL to the supplied address.
-5. The recipient opens the link. The server validates token and expiry, retrieves the file from the private `portfolio-downloads` bucket, streams it as an attachment, and records the event.
+## 1. Purpose
 
-The emailed link is a bearer credential. Anyone who receives or is forwarded the email can use it until expiry. Treat inbox access accordingly.
+The gated-download workflow lets a visitor request an active portfolio document by email. The visitor receives a time-limited link that grants access to the requested private document.
 
-## Admin
-- `/admin/downloads`: upload documents, disable/enable catalogue entries, inspect request/delivery/download activity, and export CSV.
-- Existing portfolio admin authentication is reused; no separate admin password or session system is introduced.
-- Only the service-role key can access the new tables and private bucket.
+The email link is a bearer credential. Anyone possessing a valid link may use it until it expires or is otherwise invalidated.
 
-## Environment
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ADMIN_SECRET`
-- `NEXT_PUBLIC_SITE_URL`
-- `RESEND_API_KEY`
-- `DOWNLOAD_EMAIL_FROM`
+## 2. Visitor workflow
 
-## Operational checks
-- Confirm `portfolio-downloads` is private in Supabase Storage.
-- Confirm the sender domain is verified in Resend.
-- Confirm an inactive document cannot be requested.
-- Confirm malformed email, missing consent, invalid document ID, honeypot submission, and rate-limit cases are rejected/handled.
-- Confirm the raw token is absent from database records.
-- Confirm expired tokens return HTTP 410.
-- Confirm download responses use attachment disposition and `Cache-Control: private, no-store`.
-- Confirm email provider failure marks the request failed and creates an event.
-- Confirm admin routes reject unauthenticated requests.
-- Confirm CSV export requires the admin session.
+1. The visitor selects an active document.
+2. The visitor provides an email address and required consent.
+3. The server validates the request and applies request limits.
+4. The server creates a random download token and stores its SHA-256 hash.
+5. Resend sends the claim link to the supplied email address.
+6. The recipient opens the link.
+7. The server validates the token and expiry.
+8. The server streams the document from private Supabase Storage.
+9. The workflow records the relevant delivery and download events.
 
-## Known limits / follow-up
-- The current five-per-hour limiter is read-before-write and can race under concurrent traffic. Use an atomic database function or managed limiter before a high-volume launch.
-- Request activity is currently retained indefinitely; define a retention period and implement deletion/anonymisation before public launch.
-- No unsubscribe function is needed for transactional delivery because the workflow does not subscribe visitors to marketing. Do not repurpose these addresses for marketing without separate consent.
-- Static PDFs have been removed from `public/` and staged in the local-only `private-migration/` folder. Upload all five files through `/admin/downloads` after configuration. The folder is excluded from Git.
-- Use the admin “Import existing private documents” action to copy eligible CMS uploads and reference-letter files from their existing private buckets into the gated catalogue. Public APIs no longer return signed document URLs; CMS images remain previewable.
-- Admin UI currently shows the latest 500 requests and CSV exports up to 10,000 records. Event history is retained in the event table.
+The raw token should not be stored as a database credential.
 
+## 3. Administration
 
-## Data use and privacy boundary
-- Email addresses are collected only to fulfil the selected document request and maintain the related delivery/download record. The form does not subscribe visitors to marketing.
-- Do not use these records for newsletters or unrelated outreach without a separate consent flow.
-- Define and implement a retention/deletion schedule before broad public launch; current request/event records have no automated retention job.
-- The emailed link is a bearer credential and can be forwarded. It expires after seven days but is reusable until expiry.
+Open `/admin/downloads` after signing in.
+
+The workspace supports:
+
+- Uploading documents.
+- Managing catalogue availability.
+- Reviewing email requests and delivery activity.
+- Reviewing download activity.
+- Exporting supported records to CSV.
+
+The current resume has been uploaded. Four additional planned documents remain outstanding.
+
+Use the multi-file upload control to add multiple documents in one operation.
+
+## 4. Required configuration
+
+```env
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+ADMIN_SECRET=YOUR_LONG_RANDOM_SECRET
+NEXT_PUBLIC_SITE_URL=https://YOUR-DEPLOYMENT-URL
+RESEND_API_KEY=YOUR_RESEND_API_KEY
+DOWNLOAD_EMAIL_FROM="Portfolio Downloads <downloads@YOUR-VERIFIED-DOMAIN>"
+```
+
+The download-delivery code currently reads `SUPABASE_SERVICE_ROLE_KEY` directly. Setting only `SUPABASE_SECRET_KEY` is not sufficient for this workflow.
+
+Do not commit real credentials or paste them into public issue reports.
+
+## 5. Storage and database
+
+The `supabase-portfolio-downloads.sql` migration has been applied to the intended Supabase project.
+
+The `portfolio-downloads` Storage bucket must remain private.
+
+Do not copy gated documents into the public `public/` directory.
+
+## 6. Request limiting
+
+The workflow uses the database function `portfolio_consume_download_limit` for atomic request-limit consumption.
+
+Verify that the function exists and behaves correctly in the target database. Do not replace this control with a read-before-write implementation, which can race under concurrent requests.
+
+## 7. Operational verification
+
+Test the following cases:
+
+| Scenario | Expected behaviour |
+|---|---|
+| Valid email and active document | Request accepted |
+| Malformed email | Request rejected |
+| Missing required consent | Request rejected |
+| Invalid document ID | Request rejected |
+| Honeypot field populated | Request rejected |
+| Request limit exceeded | Request rejected |
+| Resend provider failure | Failure recorded |
+| Valid unexpired token | Private document delivered |
+| Expired token | Request rejected with HTTP 410 |
+| Invalid token | Access rejected |
+| Inactive document | New request rejected |
+| Unauthenticated admin request | Access rejected |
+| CSV export without admin access | Access rejected |
+
+Confirm that successful file responses use appropriate private/no-store cache headers and attachment behaviour.
+
+## 8. Email delivery status
+
+Email delivery is not production-ready until:
+
+- Resend API credentials are configured.
+- The sender domain is verified.
+- `DOWNLOAD_EMAIL_FROM` uses the verified sender.
+- `NEXT_PUBLIC_SITE_URL` points to the deployed site.
+- An end-to-end request and delivery test succeeds.
+
+## 9. Privacy and retention
+
+The download link is a bearer credential. Avoid sharing it in public channels or logs.
+
+The current retention period for request and delivery records has not been formally defined. Establish a retention policy and implement it before treating long-term record retention as final.
+
+Transactional document-delivery consent must not be treated as permission for unrelated marketing messages.
+
+## 10. Incident handling
+
+If delivery fails:
+
+1. Check the recorded request and provider status.
+2. Verify Resend credentials and sender verification.
+3. Confirm the canonical site URL.
+4. Confirm Supabase connectivity and service-role credentials.
+5. Confirm the requested document is active and present in the private bucket.
+6. Retry with a controlled test request after correcting the failure.
+
+If a link is suspected to have been exposed, treat it as compromised and follow the application's token invalidation or expiry controls.
