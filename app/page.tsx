@@ -25,11 +25,11 @@ export default async function HomePage() {
       <section className="relative isolate overflow-hidden border-b border-line bg-paper">
         <AuroraBackground />
         <div className="absolute inset-0 -z-10 bg-grid opacity-[0.28] [mask-image:radial-gradient(ellipse_70%_65%_at_25%_0%,black,transparent)]" />
-        <div className="container grid min-h-[min(780px,calc(100svh-68px))] items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:py-24">
+        <div className="container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-16">
           <Reveal>
             <p className="eyebrow">{content.eyebrow ?? "Digital transformation · Business analysis · Product delivery"}</p>
-            <h1 className="mt-6 max-w-4xl text-balance text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.05em] text-ink sm:text-6xl lg:text-[4.5rem]">{content.title ?? "I turn complex business needs into digital products and better ways of working."}</h1>
-            <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-muted sm:text-xl">{content.description ?? "I’m Oluwadamilola John Joseph, a Digital Business & Technology Transformation Professional with a strong foundation in business analysis. I connect business needs, people, processes and technology—translating ambiguity into clear requirements, practical digital solutions and measurable delivery outcomes."}</p>
+            <h1 className="mt-6 max-w-4xl text-balance text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[3.25rem]">{content.title ?? "I turn complex business needs into digital products and better ways of working."}</h1>
+            <p className="mt-7 max-w-xl text-pretty text-base leading-7 text-muted">{content.description ?? "I’m Oluwadamilola John Joseph, a Digital Business & Technology Transformation Professional with a strong foundation in business analysis. I connect business needs, people, processes and technology—translating ambiguity into clear requirements, practical digital solutions and measurable delivery outcomes."}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="brand"><a href="/downloads/?document=current-resume#gated-documents"><Download size={18} /> Download CV</a></Button>
               <Button asChild variant="secondary" size="lg"><Link href="/projects/"><FolderOpen size={18} /> Explore my work</Link></Button>

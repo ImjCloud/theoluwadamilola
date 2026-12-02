@@ -11,7 +11,7 @@ export function HeroVisual() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+    <div className="relative mx-auto w-full max-w-md lg:max-w-[24rem]">
       <div className="absolute -inset-10 -z-10 rounded-[3rem] bg-brand/20 blur-[80px]" />
 
       {/* Portrait, the primary visual */}
@@ -27,7 +27,7 @@ export function HeroVisual() {
           width={640}
           height={780}
           priority
-          sizes="(min-width: 1024px) 45vw, (min-width: 640px) 420px, 90vw"
+          sizes="(min-width: 1024px) 384px, (min-width: 640px) 420px, 90vw"
           className="aspect-[4/5] w-full rounded-[1.6rem] object-cover"
         />
       </motion.div>

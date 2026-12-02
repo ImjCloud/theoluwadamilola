@@ -91,7 +91,7 @@ export default function ResumePage() {
               <Image src={qrCodeSrc} alt="QR code linking to the online resume" width={88} height={88} unoptimized className="rounded-xl border border-line" />
               <div>
                 <p className="text-sm font-semibold text-ink">Scan to open on another device</p>
-                <p className="mt-1 text-xs leading-5 text-muted">Links to the secure CV request form at {resumeUrl.replace("https://", "")}</p>
+                <p className="break-long-text mt-1 text-xs leading-5 text-muted">Links to the secure CV request form at {resumeUrl.replace("https://", "")}</p>
               </div>
             </article>
           </div>

@@ -143,8 +143,9 @@ body {
 }
 
 @layer components {
-  .container { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12; }
-  .section { @apply py-16 sm:py-24 lg:py-28; }
+  .container { @apply mx-auto w-full max-w-[1000px] px-5 sm:px-8 lg:px-10; }
+  .section { @apply py-12 sm:py-16 lg:py-18; }
+  .break-long-text { overflow-wrap: anywhere; }
 
   .eyebrow { @apply inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.01em] text-brand; }
   .eyebrow::before { content: ""; @apply h-px w-7 bg-brand; }
@@ -240,4 +241,46 @@ body {
     display: inline-flex;
     align-items: center;
   }
+}
+
+
+/* GLOBAL LAYOUT AND TEXT OVERFLOW PROTECTION */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+main,
+section,
+article,
+aside,
+header,
+footer,
+nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+video,
+svg,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
 }

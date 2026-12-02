@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, description, children }: { eyebrow: s
             <p className="hidden text-sm text-muted sm:block">Oluwadamilola John Joseph</p>
           </div>
           <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end lg:gap-16">
-            <h1 className="text-balance text-[2.6rem] sm:text-6xl lg:text-[4.4rem]">{title}</h1>
+            <h1 className="text-balance text-[2.25rem] sm:text-5xl lg:text-[3.5rem]">{title}</h1>
             <p className="max-w-md text-pretty text-lg leading-8 text-muted lg:pb-2">{description}</p>
           </div>
           {children}

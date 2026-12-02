@@ -39,7 +39,7 @@ export default async function ContactPage() {
                 const inner = (
                   <>
                     <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand/10 text-brand"><Icon size={20} /></span>
-                    <span><span className="block text-sm font-semibold text-ink">{label}</span><span className="mt-1 block text-sm leading-6 text-muted">{value}</span></span>
+                    <span><span className="block text-sm font-semibold text-ink">{label}</span><span className={`mt-1 block text-sm leading-6 text-muted ${href?.startsWith("mailto:") ? "break-long-text" : ""}`}>{value}</span></span>
                   </>
                 );
                 return href ? (

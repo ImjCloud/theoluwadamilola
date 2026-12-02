@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, ExternalLink, FileImage, FileText, RefreshCw, Search, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -85,7 +86,7 @@ export function AdminMediaLibrary() {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((asset) => {
       const image = asset.mimeType?.startsWith("image/");
       return <article key={asset.id} className="overflow-hidden rounded-3xl border border-line bg-paper">
-        <div className="grid h-44 place-items-center bg-surface">{image ? <img src={asset.url} alt={asset.name} className="h-full w-full object-contain" loading="lazy"/> : asset.mimeType === "application/pdf" ? <FileText size={42} className="text-brand"/> : <FileImage size={42} className="text-muted"/>}</div>
+        <div className="relative grid h-44 place-items-center bg-surface">{image ? <Image src={asset.url} alt={asset.name} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw" className="object-contain" unoptimized /> : asset.mimeType === "application/pdf" ? <FileText size={42} className="text-brand"/> : <FileImage size={42} className="text-muted"/>}</div>
         <div className="p-4"><p className="truncate text-sm font-semibold text-ink" title={asset.name}>{asset.name}</p><p className="mt-1 text-xs text-muted">{asset.bucket} Â· {sizeLabel(asset.size)}</p><p className="mt-3 min-h-10 text-xs leading-5 text-muted">{asset.note}</p><div className="mt-3 flex flex-wrap gap-2"><a href={asset.url} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-1 rounded-xl border border-line px-3 text-xs font-semibold text-ink">Preview <ExternalLink size={13}/></a><button onClick={() => copy(asset.url)} className="inline-flex h-9 items-center gap-1 rounded-xl border border-line px-3 text-xs font-semibold text-ink"><Copy size={13}/> Copy link</button>{asset.removable ? <button disabled={busy} onClick={() => remove(asset)} className="inline-flex h-9 items-center gap-1 rounded-xl border border-red-500/20 px-3 text-xs font-semibold text-red-600 disabled:opacity-50"><Trash2 size={13}/> Delete</button> : null}</div></div>
       </article>;
     })}</div>

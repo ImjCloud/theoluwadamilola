@@ -21,7 +21,7 @@ export function SiteFooter() {
         <div>
           <p className="eyebrow text-accent">Availability open</p>
           <p className="mt-5 max-w-md text-3xl font-semibold leading-[1.1] tracking-[-0.03em]">Let&apos;s make delivery feel certain.</p>
-          <a href={`mailto:${siteConfig.email}`} className="mt-6 inline-flex items-center gap-2 text-paper/70 transition hover:text-white">
+          <a href={`mailto:${siteConfig.email}`} className="break-long-text mt-6 inline-flex items-center gap-2 text-paper/70 transition hover:text-white">
             {siteConfig.email} <ArrowUpRight size={16} />
           </a>
         </div>

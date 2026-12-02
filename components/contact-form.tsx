@@ -57,7 +57,7 @@ export function ContactForm() {
           {status === "sending" ? <Loader2 size={16} className="animate-spin-slow" /> : <Send size={16} />} Send enquiry
         </Button>
         {status === "sent" ? <p className="text-sm text-brand" role="status">{WEB3FORMS_KEY ? "Thanks, your message is on its way." : "Your email client should now be open with the message prepared."}</p> : null}
-        {status === "error" ? <p className="text-sm text-red-600" role="status">Something went wrong. Please email {siteConfig.email} directly.</p> : null}
+        {status === "error" ? <p className="break-long-text text-sm text-red-600" role="status">Something went wrong. Please email {siteConfig.email} directly.</p> : null}
       </div>
     </form>
   );
