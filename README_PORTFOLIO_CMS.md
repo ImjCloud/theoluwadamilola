@@ -61,27 +61,33 @@ See `.env.example` for the current configuration template.
 
 ## 5. Database and storage dependencies
 
-### Gated downloads
+The following SQL files are the repository's database setup and alignment scripts. A file being present in GitHub is not proof that it has been applied to a Supabase project.
 
-The `supabase-portfolio-downloads.sql` migration has been applied to the intended Supabase project.
+| File | Purpose | Live project status (imjblack) |
+|---|---|---|
+| `supabase-portfolio-downloads.sql` | Email-gated document delivery tables, rate limits and private bucket | Applied |
+| `supabase-portfolio-projects.sql` | Project CMS, site-content CMS, revisions and audit tables | Applied |
+| `supabase-portfolio-evidence.sql` | Private evidence register, audit table and evidence bucket | Applied |
+| `supabase-portfolio-content-schema.sql` | Adds profile-content metadata fields and aligns supported content sections | Applied |
 
-The private `portfolio-downloads` bucket is used by the gated document workflow.
+The live project was checked on 4 December 2026. The project and evidence tables have row-level security enabled; direct table access is revoked from `anon` and `authenticated`, with server-side access granted to `service_role`.
 
-### Project CMS
+### Storage buckets
 
-The `supabase-portfolio-projects.sql` migration must be reviewed and its application verified in the intended Supabase project before relying on its project, revision and audit functionality.
+The following buckets were confirmed to exist and be private:
 
-Do not treat the migration file's presence in the repository as proof that it has been applied.
+- `portfolio-downloads`
+- `portfolio-private-evidence`
+- `content-uploads`
+- `reference-letters`
 
-### Evidence register
+The evidence bucket has a 20 MB upload limit. Verify each bucket's MIME restrictions and the application's authenticated retrieval path before changing its configuration or using it for sensitive material.
 
-The `supabase-portfolio-evidence.sql` migration has not been confirmed as applied.
+### Applying schema changes
 
-Do not upload confidential evidence into the evidence workflow until its schema, permissions, storage access and retrieval paths have been verified.
+Apply SQL files only to the intended Supabase project, after reviewing the target and checking whether the migration is already recorded. The profile-content alignment script is idempotent: it adds nullable metadata columns, replaces the section check constraint with the six sections supported by the current admin API, creates a partial unique index for non-null starter keys, and requests a PostgREST schema reload.
 
-### Other storage buckets
-
-Verify the access policies of `content-uploads` and `reference-letters` in Supabase before using them for private material.
+Do not rerun older SQL files blindly against production. Review their statements first, especially any `ON CONFLICT DO UPDATE` clauses that change Storage bucket settings.
 
 ## 6. Content and project management
 
