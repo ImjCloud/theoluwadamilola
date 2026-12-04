@@ -284,3 +284,64 @@ pre {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* Gated document request modal */
+@keyframes download-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes download-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes download-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes download-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.download-modal-backdrop {
+  animation: download-backdrop-in 180ms ease-out both;
+}
+
+.download-modal-backdrop.is-closing {
+  animation: download-backdrop-out 180ms ease-in both;
+  pointer-events: none;
+}
+
+.download-modal-panel {
+  animation: download-panel-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.download-modal-panel.is-closing {
+  animation: download-panel-out 170ms ease-in both;
+}
+
+/* Document request success state */
+@keyframes download-success-pop {
+  0% { opacity: 0; transform: scale(0.72); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.download-success-icon {
+  animation: download-success-pop 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}

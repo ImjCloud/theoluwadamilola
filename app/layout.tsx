@@ -7,6 +7,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileQuickActions } from "@/components/mobile-quick-actions";
+import { GatedDownloads } from "@/components/gated-downloads";
 import { siteConfig } from "@/data/site";
 import { awards, publications } from "@/data/recognition";
 import { getPublishedSiteContent } from "@/lib/site-content";
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <a href="#main-content" className="sr-only fixed left-4 top-4 z-[100] rounded-lg bg-ink px-4 py-3 text-paper focus:not-sr-only">Skip to content</a>
         <SiteHeader items={navigationItems} />
         <main id="main-content">{children}</main>
+        <GatedDownloads showCatalogue={false} />
         <SiteFooter />
         <div aria-hidden="true" className="h-20 sm:hidden" />
         <MobileQuickActions />

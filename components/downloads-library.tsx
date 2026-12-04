@@ -31,7 +31,7 @@ export function DownloadsLibrary({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      {!compact ? <GatedDownloads /> : null}
+      {!compact ? <GatedDownloads listenForOpen={false} /> : null}
       {!compact ? (
         <label className="relative block max-w-md">
           <span className="sr-only">Search downloads</span>
