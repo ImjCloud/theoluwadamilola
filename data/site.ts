@@ -43,7 +43,7 @@ export const recruiterFacts = [
 export const experience = [
   {
     company: "Pro-ICE Limited",
-    role: "Business Analyst / Project Manager",
+    role: "Digital Technology Business Analyst",
     period: "2023 to Present",
     location: "Remote, Lagos & Abuja, Nigeria",
     industry: "SaaS, fintech, HR-tech, pensions & food-tech",
@@ -165,3 +165,4 @@ export const leadership = [
   { title: "TESOL volunteer", detail: "Helped teach English to non-English speakers in the community." },
   { title: "Tree Planting Programme, Abeokuta", detail: "Organised and raised over â‚¦6M for a tree-planting programme in Abeokuta, Nigeria." },
 ];
+
