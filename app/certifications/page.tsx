@@ -4,12 +4,12 @@ import { PageHero } from "@/components/page-hero";
 import { certifications } from "@/data/site";
 import { DynamicContentList } from "@/components/dynamic-content-list";
 
-export const metadata: Metadata = { title: "Certifications" };
+export const metadata: Metadata = { title: "Certifications", alternates: { canonical: "/certifications/" } };
 
 export default function CertificationsPage() {
   return (
     <>
-      <PageHero eyebrow="Certifications" title="Credentials that support a practical delivery practice." description="Agile and business-analysis credentials earned in practice, with further BA certification under way." />
+      <PageHero eyebrow="Certifications" title="Credentials that support a practical delivery practice." description="Professional learning in agile delivery and business analysis." />
       <section className="section container">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((item, index) => {

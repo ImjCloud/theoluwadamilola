@@ -1,10 +1,10 @@
 ﻿export const siteConfig = {
   name: "Oluwadamilola John Joseph",
   shortName: "Oluwadamilola Joseph",
-  title: "Digital Business & Technology Transformation Professional",
+  title: "Digital Technology Business Analyst",
   description:
-    "Portfolio of Oluwadamilola John Joseph, a digital business and technology transformation professional working across business analysis, digital products, workflow automation and technology delivery.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://oluwadamilola-joseph.vercel.app",
+    "Portfolio of Oluwadamilola John Joseph, a Digital Technology Business Analyst working across requirements, process improvement, digital products, workflow automation and technology delivery.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://theoluwadamilola.vercel.app").replace(/\/+$/, ""),
   email: "jholuwadamilola@gmail.com",
   phone: "+234 706 470 6095",
   location: "Lagos, Nigeria",
@@ -27,16 +27,16 @@ export const navigation = [
 ] as const;
 
 export const stats = [
-  { value: 3, suffix: "+", label: "Years delivering digital products" },
-  { value: 30, suffix: "%", label: "Faster feature delivery cycle" },
-  { value: 40, suffix: "+", label: "Requirements revalidated on one platform" },
-  { value: 25, suffix: "%", label: "Reporting efficiency gained" },
+  { value: 40, suffix: "+", label: "EkoFresh requirements revalidated" },
+  { value: 2, suffix: "", label: "Technology industry awards" },
+  { value: 23, suffix: "", label: "Website health inventory records" },
+  { value: 22, suffix: "", label: "Configured website URLs" },
 ];
 
 export const recruiterFacts = [
   { label: "Location", value: "Lagos, Nigeria (GMT+1)" },
   { label: "Open to", value: "UK-based and international opportunities, including remote and hybrid roles" },
-  { label: "UK work authorisation", value: "Employer sponsorship required for UK-based employment" },
+  { label: "Professional focus", value: "Digital product delivery, business analysis and process improvement" },
   { label: "Notice period", value: "2 weeks" },
 ];
 
@@ -48,37 +48,37 @@ export const experience = [
     location: "Remote, Lagos & Abuja, Nigeria",
     industry: "SaaS, fintech, HR-tech, pensions & food-tech",
     summary:
-      "End-to-end ownership of requirements, delivery coordination and sprint execution for enterprise SaaS platforms across fintech, HR-tech and food-tech.",
+      "Requirements analysis, delivery coordination and sprint support for enterprise SaaS platforms across fintech, HR-tech and food-tech.",
     achievements: [
-      "Led a remote cross-functional delivery team of 12 to 18 across engineering, QA, design and stakeholders.",
-      "Stabilised the EkoFresh food platform mid-execution, reducing average feature delivery cycle from three weeks to two (about 30% faster).",
-      "Used Visio to map \u201cAs-Is\u201d and \u201cTo-Be\u201d process states adhering to BPMN 2.0 and UML standards, cutting requirement ambiguity and rework by around 30% across 5+ platform features.",
-      "Directed AI tools, as prompt designer and reviewer, to transcribe stakeholder interviews, summarise user needs and draft first-pass gap analyses and user stories, with every output validated and refined before use.",
+      "Coordinated a remote cross-functional delivery team across engineering, QA, design and stakeholders.",
+      "Revalidated 40+ EkoFresh requirements, reprioritised the backlog and coordinated delivery; the reported elapsed feature cycle moved from around three weeks to two.",
+      "Mapped existing and proposed workflows and clarified requirements, handoffs and exceptions.",
+      "Prepared structured requirements and action trackers from discovery and stakeholder feedback.",
       "Delivered requirements and delivery coordination for Pre-Check, an API-enabled pre-employment verification platform.",
-      "Maintained full traceability from business objectives through user stories, test cases, and release outcomes, improving sprint predictability and reducing carry-over work by eliminating ambiguity at the definition stage.",
-      "Redesigned delivery reporting dashboards, cutting manual data preparation time by 25% and improving executive visibility, and tracked stakeholder account continuity using HubSpot CRM.",
+      "Linked business objectives, user stories, acceptance criteria and test cases to support delivery traceability.",
+      "Developed a delivery reporting system and Excel tracker for action points and stakeholder updates.",
       "Used SharePoint for secure document transfer and monitoring on a client engagement requiring controlled file governance.",
-      "Authored Business Requirements Documents (BRDs), functional specifications, user stories, sprint reports, risk logs, user manual and retrospective summaries, maintaining a complete and auditable delivery record throughout each engagement."
+      "Authored Business Requirements Documents (BRDs), functional specifications, user stories, sprint reports, risk logs, user manual and retrospective summaries, supporting delivery handoffs and review."
     ],
     stakeholders: ["Engineering", "QA", "Product design", "CTO/CIO", "Client sponsors", "Executive stakeholders"],
     methodologies: ["Scrum", "Kanban", "MoSCoW prioritisation","Gap Analysis", "UAT coordination", "Risk & change management", "Process mapping (BPMN/UML)", "BRD writing", "User story mapping", "Acceptance criteria definition", "Requirements elicitation", "Stakeholder Management"],
     lesson: "Revalidating requirements early, before they reach a sprint, prevents most of the rework that later erodes stakeholder confidence.",
-    tools: ["Jira", "Confluence", "Lucidchart", "Miro", "Power BI", "Microsoft Office Suite", "SQL", "Visio", "Azure DevOps", "Microsoft Teams", "Slack", "SharePoint", "Google Workspace", "HubSpot CRM", "AI-assisted analysis"],
+    tools: ["Jira", "Confluence", "Lucidchart", "Miro", "Power BI", "Microsoft Office Suite", "Microsoft Teams", "Slack", "SharePoint", "Google Workspace", "HubSpot CRM", "AI-assisted analysis"],
   },
   {
     company: "Dana Air",
-    role: "Business Process & Performance Analyst (NYSC Placement / Contract)",
+    role: "NYSC placement – HR, training and process reporting",
     period: "2023 to 2024",
     location: "Lagos, Nigeria",
     industry: "Aviation (regulated operations)",
     summary:
-      "National Youth Service Corps (NYSC) placement, Nigeria's mandatory one-year national service programme, undertaken concurrently with the fully remote Pro-ICE role. Supported operational process improvement and HR performance management in a regulated, high-compliance aviation environment.",
+      "National Youth Service Corps (NYSC) placement supporting HR, training administration and process reporting in aviation.",
     achievements: [
-      "Designed a KPI tracking framework across multiple departments that lifted operational productivity by 40%.",
-      "Reduced onboarding time by 25% by documenting workflows and introducing standardised checklists.",
-      "Improved budget-planning visibility by 25% through accurate, data-backed forecasting reports.",
+      "Supported HR and training reporting with structured records and trackers.",
+      "Documented workflows and organised checklists to support onboarding.",
+      "Collected, cleaned and visualised cost and expense data for reporting.",
       "Documented HR compliance processes and SOPs to keep the organisation audit ready.",
-      "Analysed employee performance data to identify training gaps and inform targeted learning and development interventions, directly contributing to improved knowledge retention and operational consistency.",
+      "Supported training administration and reporting, including trainee certificates.",
     ],
     stakeholders: ["HR leadership", "Department heads & Operations", "Compliance & audit"],
     methodologies: ["KPI framework design", "Process mapping", "Gap analysis"],
@@ -128,21 +128,15 @@ export const toolLibrary = [
 ] as const;
 
 export const certifications = [
-  { name: "Practitioner Certificate in Business Analysis Practice", organisation: "BCS", status: "In progress, 2026" },
-  { name: "Agile Scrum Master", organisation: "Professional credential", status: "Completed" },
-  { name: "Jira Project Management", organisation: "Professional credential", status: "Completed" },
-  { name: "Advanced Agile Methodology", organisation: "Professional credential", status: "Completed" },
-  { name: "Foundations of Scrum", organisation: "Professional credential", status: "Completed" },
-  { name: "Business Process Management & Improvement", organisation: "Professional credential", status: "Completed" },
-  { name: "Data Collection & Visualisation", organisation: "Professional credential", status: "Completed" },
+  { name: "Agile Scrum Essentials", organisation: "TechCanvass", status: "June 2025" },
+  { name: "Agile with Atlassian Jira", organisation: "Coursera", status: "June 2025" },
 ];
 
-export const education = [
+export const education: { school: string; qualification: string; period: string; note?: string }[] = [
   {
     school: "Federal University of Agriculture, Abeokuta (FUNAAB)",
     qualification: "B.Sc. Forestry and Wildlife Management, Second Class Upper, CGPA 4.09 / 5.00",
     period: "2016 to 2023",
-    note: "Programme duration extended from the standard 5 years due to nationwide ASUU (Academic Staff Union of Universities) strike actions affecting Nigerian public universities during this period.",
   },
   {
     school: "Edubridge International School",
@@ -158,11 +152,11 @@ export const education = [
 
 export const leadership = [
   { title: "Student Representative Assembly (SRA) member", detail: "Represented the student body in university governance, policy and programme decisions." },
-  { title: "Chairman, Audit Committee, Student Representative Assembly", detail: "Oversaw accountability for over â‚¦10M in financial allocations across departmental programmes." },
-  { title: "Excel & SPSS Tutor", detail: "Privately tutored 100+ university students in data tools and research methods, lifting cohort pass rates by around 60%." },
+  { title: "Chairman, Audit Committee, Student Representative Assembly", detail: "Supported accountability and review of financial allocations across departmental programmes." },
+  { title: "Excel & SPSS Tutor", detail: "Helped university classmates practise Excel, SPSS and data analysis." },
   { title: "Media Team Lead, NYSC", detail: "Led a volunteer media team delivering communications and coverage for national service programmes." },
-  { title: "Parliamentarian of the Year & 5x Best Head of Class", detail: "Recognised for leadership, academic excellence and peer engagement across undergraduate tenure." },
+  { title: "Student governance and class representation", detail: "Served as a class representative and participated in student governance." },
   { title: "TESOL volunteer", detail: "Helped teach English to non-English speakers in the community." },
-  { title: "Tree Planting Programme, Abeokuta", detail: "Organised and raised over â‚¦6M for a tree-planting programme in Abeokuta, Nigeria." },
+  { title: "Tree Planting Programme, Abeokuta", detail: "Participated in a tree-planting programme in Abeokuta, Nigeria." },
 ];
 

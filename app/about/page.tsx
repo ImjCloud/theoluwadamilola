@@ -11,7 +11,7 @@ import { getPublishedSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", alternates: { canonical: "/about/" } };
 
 const principles = [
   [Compass, "Start with context", "Understand the problem, its constraints and the decision that needs to be made."],

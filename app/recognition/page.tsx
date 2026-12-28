@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Award, BookOpen } from "lucide-react";
 import { DynamicContentList } from "@/components/dynamic-content-list";
 import { PageHero } from "@/components/page-hero";
@@ -18,8 +19,8 @@ export default function RecognitionPage() {
     <>
       <PageHero
         eyebrow="Professional recognition"
-        title="Publications, honours and media recognition."
-        description="A record of professional recognition, independent media features and published perspectives on business analysis, product thinking and digital transformation."
+        title="Industry awards and media coverage."
+        description="A record of professional recognition, media profiles and award coverage. My authored work has its own dedicated page."
       />
       <section className="container pt-8"><GatedDownloads /></section>
       <section className="section container">
@@ -37,14 +38,15 @@ export default function RecognitionPage() {
         <section aria-label="Media coverage" className="mt-20 border-t border-line pt-16">
           <SectionHeading
             eyebrow="Media coverage"
-            title="Published perspectives and independent media features."
-            description="External articles and thought leadership pieces, with links to the original publisher pages."
+            title="Press coverage and professional profiles."
+            description="External articles about my work, with links to the original publisher pages."
           />
           <div className="mt-8">
             <DynamicContentList section="publications" fallbackItems={publications} />
           </div>
         </section>
 
+        <Link href="/public-work/" className="mt-8 inline-flex font-semibold text-brand hover:underline">Read my authored writing →</Link>
         <div className="mt-16 grid gap-4 rounded-4xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8">
           <div className="flex items-start gap-3">
             <Award className="mt-1 shrink-0 text-brand" size={20} />

@@ -7,8 +7,8 @@ const secondaryLinks = [
   { href: "/certifications/", label: "Certifications" },
   { href: "/testimonials/", label: "Testimonials" },
   { href: "/references/", label: "References" },
-  { href: "/recognition/", label: "Awards & publications" },
-  { href: "/public-work/", label: "Public work" },
+  { href: "/recognition/", label: "Awards & recognition" },
+  { href: "/public-work/", label: "Writing & public work" },
 ];
 
 export function SiteFooter() {

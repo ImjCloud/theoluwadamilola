@@ -6,7 +6,7 @@ import { getPublishedSiteContent } from "@/lib/site-content";
 import { Button } from "@/components/ui/button";
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = { title: "Services", alternates: { canonical: "/services/" } };
 
 type Service = { title: string; description: string; deliverables?: string[] };
 

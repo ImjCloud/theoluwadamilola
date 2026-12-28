@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { TestimonialsSection } from "@/components/testimonials-section";
 
-export const metadata: Metadata = { title: "Testimonials" };
+export const metadata: Metadata = { title: "Testimonials", alternates: { canonical: "/testimonials/" } };
 
 export default function TestimonialsPage() {
   return (

@@ -1,8 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Download, FolderOpen, Sparkles, Target, UsersRound } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { AuroraBackground } from "@/components/aurora-background";
-import { AnimatedCounter } from "@/components/animated-counter";
 import { HeroVisual } from "@/components/hero-visual";
 import { ProjectCard } from "@/components/project-card";
 import { ExperienceTimeline } from "@/components/experience-timeline";
@@ -17,6 +17,7 @@ import { publishedProjects } from "@/data/projects";
 import { getPublishedSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const content = await getPublishedSiteContent<{ eyebrow: string; title: string; description: string; aboutHeading: string; aboutBody: string }>("home");
@@ -29,9 +30,9 @@ export default async function HomePage() {
           <Reveal>
             <p className="eyebrow">{content.eyebrow ?? "Digital transformation · Business analysis · Product delivery"}</p>
             <h1 className="mt-6 max-w-4xl text-balance text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[3.25rem]">{content.title ?? "I turn complex business needs into digital products and better ways of working."}</h1>
-            <p className="mt-7 max-w-xl text-pretty text-base leading-7 text-muted">{content.description ?? "I’m Oluwadamilola John Joseph, a Digital Business & Technology Transformation Professional with a strong foundation in business analysis. I connect business needs, people, processes and technology—translating ambiguity into clear requirements, practical digital solutions and measurable delivery outcomes."}</p>
+            <p className="mt-7 max-w-xl text-pretty text-base leading-7 text-muted">{content.description ?? "I’m Oluwadamilola John Joseph, a Digital Technology Business Analyst. I connect business needs, people, processes and technology—translating ambiguity into clear requirements, practical digital solutions and measurable delivery outcomes."}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="brand"><a href="/downloads/?document=current-resume#gated-documents"><Download size={18} /> Download CV</a></Button>
+              <Button asChild size="lg" variant="brand"><a href="/downloads/?document=current-resume#gated-documents"><Download size={18} /> Request CV by email</a></Button>
               <Button asChild variant="secondary" size="lg"><Link href="/projects/"><FolderOpen size={18} /> Explore my work</Link></Button>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5 text-sm text-muted">
@@ -50,7 +51,7 @@ export default async function HomePage() {
         {stats.map((stat) => (
           <div key={stat.label} className="border-b border-line px-5 py-8 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
             <p className="font-display text-5xl text-ink">
-              <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+              {stat.value}{stat.suffix}
             </p>
             <p className="mt-2 max-w-32 text-sm leading-5 text-muted">{stat.label}</p>
           </div>
@@ -58,6 +59,7 @@ export default async function HomePage() {
       </section>
 
       <RecognitionAccordion />
+      <section className="container py-6"><Link href="/public-work/" className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">Read my published writing <ArrowRight size={16} /></Link></section>
 
       {/* Recruiter quick-facts strip */}
       <section className="border-b border-line bg-surface">
@@ -85,7 +87,7 @@ export default async function HomePage() {
 
       <section className="section border-y border-line bg-surface" aria-labelledby="experience-heading"><div className="container"><Reveal><div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><SectionHeading eyebrow="02 · Experience" title="Building momentum across complex delivery environments." description="Selected roles where I have led discovery, structured delivery and made performance more visible." /><Button asChild variant="secondary"><Link href="/experience/">Full experience <ArrowRight size={16} /></Link></Button></div></Reveal><Reveal delay={0.1}><div id="experience-heading"><ExperienceTimeline /></div></Reveal></div></section>
 
-      <section className="section container" aria-labelledby="work-heading"><Reveal><div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><SectionHeading eyebrow="03 · Selected work" title="Work designed to create a measurable shift." description="From delivery rescue to operational digitisation, each case study shows the problem, my role and the business value created." /><Button asChild variant="secondary"><Link href="/projects/">All projects <ArrowRight size={16} /></Link></Button></div></Reveal><div id="work-heading" className="mt-12 grid gap-6 lg:grid-cols-3">{publishedProjects.map((project, index) => <Reveal key={project.slug} delay={index * 0.08}><ProjectCard project={project} /></Reveal>)}</div></section>
+      <section className="section container" aria-labelledby="work-heading"><Reveal><div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"><SectionHeading eyebrow="03 · Selected work" title="Selected product and delivery work." description="From delivery rescue to operational digitisation, each case study describes the problem, my contribution and the available evidence." /><Button asChild variant="secondary"><Link href="/projects/">All projects <ArrowRight size={16} /></Link></Button></div></Reveal><div id="work-heading" className="mt-12 grid gap-6 lg:grid-cols-3">{publishedProjects.map((project, index) => <Reveal key={project.slug} delay={index * 0.08}><ProjectCard project={project} /></Reveal>)}</div></section>
 
       <section className="section border-y border-line" aria-labelledby="skills-heading"><div className="container"><Reveal><SectionHeading eyebrow="04 · Capabilities" title="The analytical toolkit behind the delivery." description="A practical blend of business analysis, digital product delivery, process improvement, workflow automation, stakeholder management and data-informed decision-making. Tap a category to explore." /></Reveal><div id="skills-heading" className="mt-12"><Reveal delay={0.08}><SkillsPanel /></Reveal></div></div></section>
 

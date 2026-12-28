@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         path === "" ? "weekly" : "monthly";
 
       return {
-        url: `${siteConfig.url}/${path}`,
+        url: new URL(path ? `/${path}/` : "/", siteConfig.url).href,
         lastModified: new Date(),
         changeFrequency,
         priority: path === "" ? 1 : 0.7,
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
 
     ...projects.map((project) => ({
-      url: `${siteConfig.url}/projects/${project.slug}`,
+      url: new URL(`/projects/${project.slug}/`, siteConfig.url).href,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.65,

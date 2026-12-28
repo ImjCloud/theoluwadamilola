@@ -3,7 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { SkillsPanel } from "@/components/skills-panel";
 import { DynamicContentList } from "@/components/dynamic-content-list";
 
-export const metadata: Metadata = { title: "Skills" };
+export const metadata: Metadata = { title: "Skills", alternates: { canonical: "/skills/" } };
 
 export default function SkillsPage() {
   return (

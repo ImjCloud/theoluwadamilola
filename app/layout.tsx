@@ -20,9 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteConfig.url),
     title: { default: title, template: `%s | ${siteConfig.shortName}` },
     description,
-    alternates: { canonical: "/" },
     keywords: ["Digital Business Transformation", "Technology Transformation", "Business Analyst", "Digital Product Delivery", "Workflow Automation", "Process Improvement", "Product Operations", "SaaS", "Fintech", "UK"],
-    openGraph: { type: "website", locale: "en_GB", url: "/", siteName: siteConfig.shortName, title, description },
+    openGraph: { type: "website", locale: "en_GB", siteName: siteConfig.shortName, title, description },
     twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
   };
@@ -32,8 +31,9 @@ export const viewport: Viewport = { themeColor: "#071a1c", colorScheme: "light d
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const navContent = await getPublishedSiteContent<{ items: { href: string; label: string }[] }>("navigation");
-  const allowedNav = new Set(["/about/", "/experience/", "/projects/", "/skills/", "/recognition/"]);
-  const navigationItems = Array.isArray(navContent.items) ? navContent.items.filter((item) => item && allowedNav.has(item.href) && typeof item.label === "string" && item.label.trim()).slice(0, 5) : undefined;
+  const allowedNav = new Set(["/about/", "/experience/", "/projects/", "/skills/", "/recognition/", "/public-work/"]);
+  const navigationItems = Array.isArray(navContent.items) ? navContent.items.filter((item) => item && allowedNav.has(item.href) && typeof item.label === "string" && item.label.trim()).slice(0, 6) : undefined;
+  if (navigationItems && !navigationItems.some((item) => item.href === "/public-work/")) navigationItems.push({ href: "/public-work/", label: "Public Work" });
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",

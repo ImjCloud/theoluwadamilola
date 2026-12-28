@@ -7,7 +7,7 @@ import { getPublishedSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", alternates: { canonical: "/contact/" } };
 
 const whatsappNumber = siteConfig.phone.replace(/[^\d]/g, "");
 
