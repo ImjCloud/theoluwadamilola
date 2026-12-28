@@ -67,12 +67,12 @@ export const experience = [
   },
   {
     company: "Dana Air",
-    role: "Business Process & Performance Analyst (NYSC Placement / Contract)",
+    role: "NYSC placement – HR, training and process reporting",
     period: "2023 to 2024",
     location: "Lagos, Nigeria",
     industry: "Aviation (regulated operations)",
     summary:
-      "National Youth Service Corps (NYSC) placement, Nigeria's mandatory one-year national service programme, undertaken concurrently with the fully remote Pro-ICE role. Supported operational process improvement and HR performance management in a regulated, high-compliance aviation environment.",
+      "National Youth Service Corps (NYSC) placement supporting HR, training administration and process reporting in aviation.",
     achievements: [
       "Supported HR and training reporting with structured records and trackers.",
       "Documented workflows and organised checklists to support onboarding.",
@@ -128,12 +128,8 @@ export const toolLibrary = [
 ] as const;
 
 export const certifications = [
-  { name: "Agile Scrum Master", organisation: "Professional credential", status: "Completed" },
-  { name: "Jira Project Management", organisation: "Professional credential", status: "Completed" },
-  { name: "Advanced Agile Methodology", organisation: "Professional credential", status: "Completed" },
-  { name: "Foundations of Scrum", organisation: "Professional credential", status: "Completed" },
-  { name: "Business Process Management & Improvement", organisation: "Professional credential", status: "Completed" },
-  { name: "Data Collection & Visualisation", organisation: "Professional credential", status: "Completed" },
+  { name: "Agile Scrum Essentials", organisation: "TechCanvass", status: "June 2025" },
+  { name: "Agile with Atlassian Jira", organisation: "Coursera", status: "June 2025" },
 ];
 
 export const education = [

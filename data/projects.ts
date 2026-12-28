@@ -30,7 +30,7 @@ export const projects: Project[] = [
     summary: "An enterprise document workflow and e-signature platform designed to support digital routing, approvals and sign-off.",
     problem: "Enterprise approvals ran on print, sign, scan and email. Sign-offs were chased by hand, audit trails were rebuilt after the fact, and approval chains that mix parallel review with sequential sign-off were hard to run on paper.",
     approach: "Working in the Pro-ICE BA team, I helped produce the process, solution-design and functional documentation (PDD, SDD, FRD) and coordinated user acceptance testing. The design covers Azure AD sign-in with MFA, sequential, parallel and mixed-stage routing, reusable role-based templates, bulk document generation from CSV or Excel, deadlines and reminders, correction cycles that keep the audit trail, and organisation-specific letterheads.",
-    outcome: "The team delivered workflow and e-signature capabilities for enterprise use. Four client go-lives have been reported by me; independent confirmation, dates and client-specific scope remain private evidence work. No quantified impact is claimed.",
+    outcome: "The team delivered workflow and e-signature capabilities for enterprise use. I supported delivery across four client organisations; client-specific implementation details are confidential.",
     tools: [
       "React",
       "Node.js",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       "UAT coordination"
     ],
     maturity: "Operational",
-    statusNote: "Operational use reported; client-specific corroboration and implementation scope remain confidential.",
+    statusNote: "Operational use reported by the author; client-specific details are confidential.",
     sections: [
       {
         "heading": "What the platform does",
@@ -62,9 +62,7 @@ export const projects: Project[] = [
       }
     ],
     evidenceNotes: [
-      "Four client go-lives reported by the author; independent evidence is pending.",
-      "CTO confirmation, recommendation or attestation will be stored in the private evidence register.",
-      "Sensitive implementation documents will not be published; only approved, non-sensitive summaries may appear publicly."
+      "Process, solution design and functional requirements documentation; client-specific details are confidential."
     ],
     limitations: [
       "Client names and implementation artefacts are confidential and are not disclosed in the public case study.",
@@ -95,7 +93,7 @@ export const projects: Project[] = [
     summary: "Stabilising an at-risk mobile food-marketplace where unclear requirements and weak sprint planning had stalled delivery.",
     problem: "The platform was behind schedule due to unvalidated requirements, an unstructured backlog and weak sprint planning, resulting in high carry-over work and eroding stakeholder confidence.",
     approach: "I revalidated 40+ requirements, applied MoSCoW prioritisation to eliminate noise, and rebuilt the sprint planning structure with clear definition-of-done criteria and explicit dependency tracking in Jira.",
-    outcome: "The reported elapsed delivery cycle moved from around three weeks to two per feature. Revalidation of 40+ requirements and backlog reprioritisation gave the team a clearer delivery plan; comparable sprint records are needed to independently substantiate the cycle-time change.",
+    outcome: "The reported elapsed delivery cycle moved from around three weeks to two per feature. Revalidation of 40+ requirements and backlog reprioritisation gave the team a clearer delivery plan.",
     tools: ["Jira", "Confluence", "Lucidchart", "MoSCoW prioritisation", "Agile / Scrum", "UAT coordination"],
     kpi: "Around 3 → 2 weeks per feature",
     state: "published",
@@ -126,12 +124,12 @@ export const projects: Project[] = [
     summary: "A portfolio-level monitoring and reporting solution that brings website availability, response performance, SSL certificate health and priority actions into one executive view.",
     problem: "Website checks, certificate reviews and management reporting can be fragmented across individual sites and separate tools. Teams need a consolidated view that helps them identify which assets require attention without confusing a point-in-time check with continuous uptime.",
     approach: "Defined the monitoring and reporting requirements and shaped the Python monitoring workflow and responsive HTML dashboard. The monitoring process checks configured endpoints concurrently, records HTTP status and response time, validates TLS certificates, stores snapshots and history, and generates the dashboard with the latest results.",
-    outcome: "I reported approval on 3 November 2026 and operational use in November; independently dated approval evidence is not presented here. It provides a consolidated view of website availability checks, response performance, TLS certificate health, prioritised findings and executive reporting. Updated screenshots, email trails, usage records and reports will be added through the CMS as supporting evidence. No reduction in incidents, downtime or manual effort is claimed without a measured baseline.",
+    outcome: "I reported the solution in operational use in November 2026. It provides a consolidated view of website availability checks, response performance, TLS certificate health, prioritised findings and executive reporting. No reduction in incidents, downtime or manual effort is claimed without a measured baseline.",
     tools: ["Python", "HTML", "CSS", "JavaScript", "Chart.js", "GitHub Actions", "Netlify", "TLS / SSL", "CSV reporting"],
     kpi: "23 registry records · 22 configured URLs",
     state: "published",
     maturity: "Operational",
-    statusNote: "Operational use reported by the author in November 2026; formal dated approval remains to be independently corroborated.",
+    statusNote: "Operational use reported by the author in November 2026.",
     deliverables: ["Concurrent website monitoring script", "23-record asset registry", "HTTP and TLS status snapshot", "Executive dashboard and charts", "90-run history design", "CSV and print/PDF reporting", "Scheduled/manual refresh workflow"],
     sections: [
       { heading: "Monitoring workflow", body: "The Python monitor loads the configured asset list, schedules checks through a 10-worker thread pool, follows HTTP redirects with a 10-second timeout, performs a separate TLS certificate check for HTTPS endpoints, normalises results and preserves the configured asset order. The source registry contains 23 records, of which 22 have URLs." },
@@ -139,7 +137,7 @@ export const projects: Project[] = [
       { heading: "Architecture and refresh", body: "The monitor writes the latest snapshot to assets.json, appends run summaries to history.json with a 90-entry retention limit, and embeds the latest payload into generated static HTML. The package includes a GitHub Actions daily/manual workflow and Netlify static hosting configuration." },
       { heading: "How to interpret the health score", body: "The weighted score is a prioritisation indicator based on HTTP activity and certificate state. It is not a continuous uptime percentage, SLA calculation or measure of full application functionality. Checks are point-in-time observations." }
     ],
-    evidenceNotes: ["Operational functionality and use confirmed by the project owner.", "Updated screenshots, email trails, usage records and reports are planned for upload through the CMS."],
+    evidenceNotes: ["Monitoring requirements, dashboard and point-in-time report snapshots."],
     limitations: ["No uptime or SLA monitoring is claimed.", "No quantified incident reduction, time saving or financial impact is claimed."],
   },
   {
@@ -165,7 +163,7 @@ export const projects: Project[] = [
       { heading: "Product performance and learning", body: "Product measures and historical snapshots are intended to connect delivery activity with product performance over time. The aim is to make review and prioritisation evidence-led rather than dependent on disconnected status documents." },
       { heading: "Current validation focus", body: "Product OS 2.0 is undergoing UAT and iterative upgrades. The current work is focused on validating the end-to-end workflow, refining usability, resolving observations and strengthening the product before its next release. Screenshots and capability descriptions should be labelled against the relevant UAT build." }
     ],
-    evidenceNotes: ["Product concept, workflow design and implementation baseline.", "UAT records, upgrade notes, screenshots and test outcomes can be added through the CMS as each validation cycle is completed."],
+    evidenceNotes: ["Product concept, workflow design and implementation baseline.", "Pilot validation focuses on the traced requirement-to-release workflow."],
     limitations: ["Product OS 2.0 remains in UAT and active upgrade; public descriptions must distinguish the current tested build from roadmap capabilities.", "No commercial deployment, customer adoption or revenue outcome is claimed at this stage."],
   },
   {
@@ -191,7 +189,7 @@ export const projects: Project[] = [
       { heading: "Architecture and automation", body: "The source uses Next.js, React and TypeScript with Upstash Redis as the data store. Provider-backed text generation and an editable workflow-image tool support content preparation. Application packs are drafts for review; no automatic employer submission is represented." },
       { heading: "Operating boundaries", body: "Job discovery is limited to employer boards configured in the application; it is not a crawler of every vacancy on the internet. Vacancy matching includes heuristic extraction and should not be represented as a validated semantic ranking engine. LinkedIn remote post retrieval is constrained by the permissions used in the integration." }
     ],
-    evidenceNotes: ["Private personal use reported by the creator.", "Screenshots, redacted publishing history and workflow examples can be added through the CMS.", "Commercial deployment evidence will be added only after the commercial release is completed."],
+    evidenceNotes: ["Private personal use reported by the creator; no commercial release or customer adoption claim."],
     limitations: ["Signal is not yet commercially deployed or publicly released.", "Vacancy discovery is limited to employer boards configured in the application; it is not a crawler of every vacancy on the internet.", "Public claims about external integrations and job-matching performance will remain limited to features verified in the deployed release."],
   },
 ];
