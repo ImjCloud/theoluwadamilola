@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, TrendingUp } from "lucide-react";
-import { AnimatedCounter } from "@/components/animated-counter";
 import { VisitorCounterBadge } from "@/components/visitor-counter-badge";
 
 
@@ -58,9 +57,9 @@ export function HeroVisual() {
           <p className="text-xs font-semibold text-ink">EkoFresh delivery cycle</p>
         </div>
         <p className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink">
-          <AnimatedCounter value={30} suffix="%" />
+          3 → 2 weeks
         </p>
-        <p className="mt-1 text-xs leading-5 text-muted">Average feature cycle cut from 3 weeks to 2 after backlog and sprint stabilisation</p>
+        <p className="mt-1 text-xs leading-5 text-muted">Reported elapsed delivery time per feature after backlog and sprint stabilisation.</p>
       </motion.div>
 
       {/* Floating badge: UAT confidence */}
@@ -74,7 +73,7 @@ export function HeroVisual() {
           <CheckCircle2 size={15} className="text-brand" />
           <p className="text-xs font-semibold text-ink">UAT-led sign-off</p>
         </div>
-        <p className="mt-1.5 text-[11px] leading-tight text-muted">Every release verified with stakeholders before go-live.</p>
+        <p className="mt-1.5 text-[11px] leading-tight text-muted">Acceptance criteria and stakeholder validation.</p>
       </motion.div>
     </div>
   );

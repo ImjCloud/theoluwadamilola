@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({
             <Reveal>
               <p className="eyebrow">{project.category}</p>
 
-              <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.12] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
                 {project.title}
               </h1>
 
@@ -136,7 +136,7 @@ export default async function ProjectDetailPage({
 
             <article>
               <span className="grid size-10 place-items-center rounded-2xl bg-brand/10 text-brand"><ClipboardList size={19} /></span>
-              <h2 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand">04 · What was delivered?</h2>
+              <h2 className="mt-4 text-sm font-semibold tracking-tight text-brand">04 · What was delivered?</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {project.deliverables.map((item) => <li key={item} className="flex items-start gap-2 rounded-2xl border border-line bg-paper p-4 text-sm leading-6 text-ink"><CheckCircle2 size={16} className="mt-1 shrink-0 text-brand" />{item}</li>)}
               </ul>
@@ -217,7 +217,7 @@ export default async function ProjectDetailPage({
 function MetricCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="glass rounded-2xl px-5 py-4">
-      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-brand">{label}</p>
+      <p className="text-xs font-semibold tracking-tight text-brand">{label}</p>
       <p className="mt-1.5 text-sm font-semibold leading-6 text-ink">{value}</p>
     </div>
   );
@@ -240,7 +240,7 @@ function CaseSection({
         <Icon size={19} />
       </span>
 
-      <h2 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+      <h2 className="mt-4 text-sm font-semibold tracking-tight text-brand">
         {label}
       </h2>
 

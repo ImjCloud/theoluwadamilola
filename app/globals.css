@@ -43,7 +43,7 @@
 
   --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Inter Variable", "Inter", system-ui, sans-serif;
 
   /* Compact display scale; keep base, small and form text readable. */
   --text-lg: 1.0625rem;
@@ -125,8 +125,8 @@
 }
 
 * { border-color: hsl(var(--line)); }
-h1, .font-display { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -0.022em; font-optical-sizing: auto; }
-h1 { line-height: 1.04; }
+h1, .font-display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.035em; font-optical-sizing: auto; }
+h1 { line-height: 1.12; }
 html { scroll-behavior: smooth; }
 html, body { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 3px; }
@@ -141,6 +141,7 @@ body {
   background-attachment: fixed;
   color: hsl(var(--ink));
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 400;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
