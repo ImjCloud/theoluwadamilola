@@ -132,7 +132,7 @@ export const certifications = [
   { name: "Agile with Atlassian Jira", organisation: "Coursera", status: "June 2025" },
 ];
 
-export const education = [
+export const education: { school: string; qualification: string; period: string; note?: string }[] = [
   {
     school: "Federal University of Agriculture, Abeokuta (FUNAAB)",
     qualification: "B.Sc. Forestry and Wildlife Management, Second Class Upper, CGPA 4.09 / 5.00",
