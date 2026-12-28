@@ -62,6 +62,7 @@ export function DynamicContentList({ section, fallbackItems }: { section: Conten
       .then((result: ApiResponse) => {
         if (!active) return;
         const starters = toContentItems(section, fallbackItems);
+        if (section === "publications") result.items = result.items.filter((item) => item.starterKey !== "publications-3" && !item.sourceUrl?.includes("newtelegraphng.com/the-business-analyst-vs-product-led-analyst-understanding-the-shift-from-requirements-to-outcomes"));
         const normalizedName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
         const remainingStarters = starters.filter((starter) => {
           const persisted = result.items.find((item) => item.starterKey === starter.starterKey)
@@ -157,7 +158,7 @@ export function DynamicContentList({ section, fallbackItems }: { section: Conten
                 ))}
                 {item.sourceUrl ? (
                   <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition hover:underline">
-                    <ExternalLink size={15} /> {section === "awards" ? "Award source" : "Read publication"}
+                    <ExternalLink size={15} /> {section === "awards" ? (item.sourceUrl?.includes("blueprint.ng") ? "Press coverage" : "Award source") : "Read publication"}
                   </a>
                 ) : null}
               </div>

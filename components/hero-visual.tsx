@@ -23,7 +23,7 @@ export function HeroVisual() {
       >
         <Image
           src="/images/profile/oluwadamilola.png"
-          alt="Oluwadamilola John Joseph, Digital Business and Technology Transformation Professional"
+          alt="Oluwadamilola John Joseph, Digital Technology Business Analyst"
           width={640}
           height={780}
           priority

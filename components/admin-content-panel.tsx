@@ -6,7 +6,7 @@ import { ExternalLink, FileText, ImageIcon, Loader2, Pencil, Trash2, Upload, X }
 import { Button } from "@/components/ui/button";
 import { endAdminSession, hasAdminSession, startAdminSession } from "@/lib/admin-client";
 import { TagPicker } from "@/components/tag-picker";
-import { awards, publications } from "@/data/recognition";
+import { awards, publications, publicWork } from "@/data/recognition";
 import { skillGroups, toolLibrary } from "@/data/site";
 
 const ALL_SKILL_NAMES = Array.from(
@@ -230,10 +230,10 @@ export function AdminContentPanel() {
   const isRedirectSection = section === "testimonials" || section === "references";
   const isPublicWork = section === "publicwork";
   const isRecognitionSection = section === "awards" || section === "publications" || isPublicWork;
-  const isPublication = section === "publications";
-  const starterItems = section === "awards" ? awards : section === "publications" ? publications : [];
+  const isPublication = section === "publications" || isPublicWork;
+  const starterItems = section === "awards" ? awards : section === "publications" ? publications : section === "publicwork" ? publicWork : [];
 
-  function editStarter(item: (typeof awards)[number] | (typeof publications)[number], selectedSection: "awards" | "publications") {
+  function editStarter(item: (typeof awards)[number] | (typeof publications)[number], selectedSection: "awards" | "publications" | "publicwork") {
     setSection(selectedSection);
     setEditingItem({
       id: `starter-${item.starterKey}`,
@@ -368,7 +368,7 @@ export function AdminContentPanel() {
                         <p className="truncate text-sm font-semibold text-ink">{starter.name}</p>
                         <p className="mt-1 truncate text-xs text-muted">{[starter.organization, starter.year].filter(Boolean).join(" · ")}</p>
                       </div>
-                      <Button size="sm" variant="secondary" onClick={() => editStarter(starter, section as "awards" | "publications")}><Pencil size={14} /> Edit sample</Button>
+                      <Button size="sm" variant="secondary" onClick={() => editStarter(starter, section as "awards" | "publications" | "publicwork")}><Pencil size={14} /> Edit sample</Button>
                     </div>
                   );
                 })}

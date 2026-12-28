@@ -4,7 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { siteConfig } from "@/data/site";
 import { ReferenceLettersList } from "@/components/reference-letters-list";
 
-export const metadata: Metadata = { title: "References" };
+export const metadata: Metadata = { title: "References", alternates: { canonical: "/references/" } };
 
 export default function ReferencesPage() {
   return (

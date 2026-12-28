@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 type ExperienceItem = (typeof experience)[number];
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = { title: "Experience", alternates: { canonical: "/experience/" } };
 export default async function ExperiencePage() {
   const content = await getPublishedSiteContent<{ items: unknown }>("experience");
   const items = Array.isArray(content.items) && content.items.every((x) => x && typeof (x as { company?: unknown }).company === "string" && typeof (x as { role?: unknown }).role === "string") ? (content.items as ExperienceItem[]) : undefined;

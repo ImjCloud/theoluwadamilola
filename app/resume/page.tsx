@@ -9,9 +9,9 @@ import { certifications, education, experience, leadership, siteConfig } from "@
 import { GatedDownloads } from "@/components/gated-downloads";
 import { awards } from "@/data/recognition";
 
-export const metadata: Metadata = { title: "Resume" };
+export const metadata: Metadata = { title: "Resume", alternates: { canonical: "/resume/" } };
 
-const resumeUrl = `${siteConfig.url}/downloads/?document=current-resume#gated-documents`;
+const resumeUrl = new URL("/downloads/?document=current-resume#gated-documents", siteConfig.url).href;
 const qrCodeSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=${encodeURIComponent(resumeUrl)}`;
 
 export default function ResumePage() {

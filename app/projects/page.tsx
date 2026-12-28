@@ -4,7 +4,7 @@ import { ProjectsExplorer } from "@/components/projects-explorer";
 import { getPublishedProjects } from "@/data/projects-server";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Projects", alternates: { canonical: "/projects/" } };
 export const dynamic = "force-dynamic";
 export default async function ProjectsPage() {
   const projects = await getPublishedProjects();

@@ -3,7 +3,7 @@ import { ArrowDownToLine, FileStack } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { DownloadsLibrary } from "@/components/downloads-library";
 
-export const metadata: Metadata = { title: "Downloads" };
+export const metadata: Metadata = { title: "Downloads", alternates: { canonical: "/downloads/" } };
 
 export default function DownloadsPage() {
   return (
