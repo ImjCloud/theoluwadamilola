@@ -83,7 +83,7 @@ export default async function ProjectDetailPage({
 
               <div aria-hidden="true" className="mt-6 h-1 w-16 rounded-full bg-brand-gradient" />
 
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">
+              <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg">
                 {project.summary}
               </p>
 
@@ -244,7 +244,7 @@ function CaseSection({
         {label}
       </h2>
 
-      <p className="mt-3 text-xl leading-8 text-ink sm:text-2xl">
+      <p className="mt-3 text-base leading-7 text-ink">
         {content}
       </p>
     </article>

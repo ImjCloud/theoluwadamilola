@@ -29,7 +29,7 @@ export default async function HomePage() {
         <div className="container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-16">
           <Reveal>
             <p className="eyebrow">{content.eyebrow ?? "Digital transformation · Business analysis · Product delivery"}</p>
-            <h1 className="mt-6 max-w-4xl text-balance text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-4xl lg:text-[3.25rem]">{content.title ?? "I turn complex business needs into digital products and better ways of working."}</h1>
+            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold leading-[1.1] tracking-[-0.04em] text-ink sm:text-[2.125rem] lg:text-[2.75rem]">{content.title ?? "I turn complex business needs into digital products and better ways of working."}</h1>
             <p className="mt-7 max-w-xl text-pretty text-base leading-7 text-muted">{content.description ?? "I’m Oluwadamilola John Joseph, a Digital Technology Business Analyst. I connect business needs, people, processes and technology—translating ambiguity into clear requirements, practical digital solutions and measurable delivery outcomes."}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" variant="brand"><a href="/downloads/?document=current-resume#gated-documents"><Download size={18} /> Request CV by email</a></Button>

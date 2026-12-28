@@ -45,6 +45,22 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
 
+  /* Compact display scale; keep base, small and form text readable. */
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.3125rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 1.625rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 2.5rem;
+  --text-5xl--line-height: 1.1;
+  --text-6xl: 2.875rem;
+  --text-6xl--line-height: 1.08;
+
   --shadow-glow: 0 24px 70px -28px hsl(var(--brand) / 0.5);
   --shadow-card: 0 1px 0 hsl(var(--ink) / 0.03), 0 14px 34px -28px hsl(var(--ink) / 0.28);
   --shadow-ring: 0 0 0 1px hsl(var(--line));
