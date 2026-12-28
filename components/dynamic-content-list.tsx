@@ -126,13 +126,14 @@ export function DynamicContentList({ section, fallbackItems }: { section: Conten
                 {section === "awards" ? <Award size={19} /> : section === "publications" ? <BookOpen size={19} /> : <FileText size={19} />}
               </span>
               <div className="min-w-0 flex-1">
+                {section === "awards" || section === "publicwork" || section === "publications" ? <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-brand">{section === "awards" ? (item.starterKey === "awards-0" || item.starterKey === "awards-1" ? "Award won" : "Award / recognition") : section === "publicwork" ? (item.sourceUrl?.includes("newtelegraphng.com/") ? "Authored article" : "Public contribution") : item.sourceUrl?.includes("disruptafrica.com/") ? "Guest profile" : item.sourceUrl?.includes("techtrends.africa/") ? "Multi-person feature" : "External press coverage"}</p> : null}
                 <h3 className="text-lg font-semibold text-ink">{item.name}</h3>
                 {item.organization || item.year ? <p className="mt-1 text-sm font-medium text-brand">{[item.organization, item.year].filter(Boolean).join(" · ")}</p> : null}
               </div>
               {item.isPlaceholder ? <span className="shrink-0 rounded-full border border-dashed border-accent/50 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent-foreground">Sample</span> : null}
             </div>
             {item.description ? <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p> : null}
-            {item.authors ? <p className="mt-3 text-xs leading-5 text-muted"><span className="font-semibold text-ink">Authors: </span>{item.authors}</p> : null}
+            {item.authors ? <p className="mt-3 text-xs leading-5 text-muted"><span className="font-semibold text-ink">By: </span>{item.authors}</p> : null}
             {item.tools ? (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {item.tools.split(",").map((tool) => tool.trim()).filter(Boolean).map((tool) => (

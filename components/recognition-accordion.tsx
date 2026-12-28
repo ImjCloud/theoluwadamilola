@@ -97,7 +97,7 @@ export function RecognitionAccordion() {
         <div className="grid gap-4">
           <AccordionSection
             title="Awards & Recognition"
-            description="Industry awards, nominations and supporting certificate evidence."
+            description="Awards won, with certificate evidence and related notifications."
             icon={Award}
             count={verifiedAwards.length}
             featuredTitle={featuredAward.name}
@@ -107,7 +107,7 @@ export function RecognitionAccordion() {
           </AccordionSection>
           <AccordionSection
             title="Newspaper Features & Press Coverage"
-            description="Newspaper write-ups and independent media features about the work and recognition."
+            description="Award reports, guest profiles and other external media coverage."
             icon={Newspaper}
             count={pressItems.length}
             featuredTitle={featuredPress.name}

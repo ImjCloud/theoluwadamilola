@@ -4,15 +4,16 @@ import type { Project } from "@/data/projects";
 import { ProjectCover } from "@/components/project-cover";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const status = project.statusLabel || project.maturity;
   return (
     <article className="group relative flex h-full flex-col rounded-4xl border border-line bg-paper p-3 shadow-card transition duration-300 hover:border-brand/30 hover:shadow-glow">
       <ProjectCover category={project.category} className="aspect-[16/10]" />
       <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
         <div className="flex items-start justify-between gap-3">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand">{project.category}</p>
-          <span className="shrink-0 text-xs text-muted">{project.period}</span>
+          <span className="max-w-[48%] text-right text-xs text-muted">{project.period}</span>
         </div>
-        {project.maturity ? <span className={`mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${project.maturity === "Operational" ? "border-teal/40 bg-teal/10 text-ink" : "border-line bg-surface text-muted"}`}><span aria-hidden="true" className={`size-1.5 rounded-full ${project.maturity === "Operational" ? "bg-teal" : "bg-muted"}`} />{project.maturity}</span> : null}
+        {status ? <span className={`mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${project.maturity === "Operational" ? "border-teal/40 bg-teal/10 text-ink" : "border-line bg-surface text-muted"}`}><span aria-hidden="true" className={`size-1.5 rounded-full ${project.maturity === "Operational" ? "bg-teal" : "bg-muted"}`} />{status}</span> : null}
         <h3 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-ink">{project.title}</h3>
         <p className="mt-3 text-sm leading-6 text-muted">{project.summary}</p>
         <div className="mt-5 flex flex-wrap gap-2">
