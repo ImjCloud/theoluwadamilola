@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function PublicWorkPage() {
   return (
     <>
-      <PageHero eyebrow="Public work" title="Writing and ideas shared beyond the project team." description="Articles authored by me and published by external outlets, linked to the original source." />
+      <PageHero eyebrow="Public work" title="Writing and ideas shared beyond the project team." description="Articles I authored and published through external outlets, separate from press coverage about me." />
       <section className="section container">
         <DynamicContentList section="publicwork" fallbackItems={publicWork} />
       </section>

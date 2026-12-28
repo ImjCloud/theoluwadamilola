@@ -9,7 +9,7 @@ import { awards, publications } from "@/data/recognition";
 
 export const metadata: Metadata = {
   title: "Publications & Media Recognition",
-  description: "Industry awards and independent media coverage recognising Oluwadamilola John Joseph's work in digital business analysis.",
+  description: "Industry awards and external media coverage featuring Oluwadamilola John Joseph's work in digital business analysis.",
   keywords: ["Business Analyst award", "digital business analysis", "Titans of Tech Africa Awards", "Nigeria Technology Awards", "media recognition"],
   alternates: { canonical: "/recognition/" },
 };
@@ -28,7 +28,7 @@ export default function RecognitionPage() {
           <SectionHeading
             eyebrow="Awards"
             title="Recognition for work and contribution."
-            description="Industry recognition, awarding organisation, year and a source link for independent review."
+            description="Awards won, awarding organisation, notification and presentation dates where documented, and source links."
           />
           <div className="mt-8">
             <DynamicContentList section="awards" fallbackItems={awards} />
@@ -39,7 +39,7 @@ export default function RecognitionPage() {
           <SectionHeading
             eyebrow="Media coverage"
             title="Press coverage and professional profiles."
-            description="External articles about my work, with links to the original publisher pages."
+            description="Award reports and professional profiles published by external outlets, including guest contributions. These are separate from my own writing."
           />
           <div className="mt-8">
             <DynamicContentList section="publications" fallbackItems={publications} />

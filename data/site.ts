@@ -44,7 +44,7 @@ export const experience = [
   {
     company: "Pro-ICE Limited",
     role: "Digital Technology Business Analyst",
-    period: "2023 to Present",
+    period: "October 2023 to Present",
     location: "Remote, Lagos & Abuja, Nigeria",
     industry: "SaaS, fintech, HR-tech, pensions & food-tech",
     summary:
@@ -62,7 +62,7 @@ export const experience = [
     ],
     stakeholders: ["Engineering", "QA", "Product design", "CTO/CIO", "Client sponsors", "Executive stakeholders"],
     methodologies: ["Scrum", "Kanban", "MoSCoW prioritisation","Gap Analysis", "UAT coordination", "Risk & change management", "Process mapping (BPMN/UML)", "BRD writing", "User story mapping", "Acceptance criteria definition", "Requirements elicitation", "Stakeholder Management"],
-    lesson: "Revalidating requirements early, before they reach a sprint, prevents most of the rework that later erodes stakeholder confidence.",
+    lesson: "Revalidating requirements before sprint commitment helps identify ambiguity and reduce avoidable rework.",
     tools: ["Jira", "Confluence", "Lucidchart", "Miro", "Power BI", "Microsoft Office Suite", "Microsoft Teams", "Slack", "SharePoint", "Google Workspace", "HubSpot CRM", "AI-assisted analysis"],
   },
   {
@@ -136,7 +136,7 @@ export const education: { school: string; qualification: string; period: string;
   {
     school: "Federal University of Agriculture, Abeokuta (FUNAAB)",
     qualification: "B.Sc. Forestry and Wildlife Management, Second Class Upper, CGPA 4.09 / 5.00",
-    period: "2016 to 2023",
+    period: "Graduated 2023",
   },
   {
     school: "Edubridge International School",

@@ -56,6 +56,8 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const status = project.statusLabel || project.maturity;
+
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-line bg-surface/35 py-14 sm:py-20 lg:py-24">
@@ -85,7 +87,7 @@ export default async function ProjectDetailPage({
                 {project.summary}
               </p>
 
-              {project.maturity ? <p className="mt-5 inline-flex rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 text-xs font-semibold text-brand">{project.maturity}</p> : null}
+              {status ? <p className="mt-5 inline-flex rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 text-xs font-semibold text-brand">{status}</p> : null}
               <div className="mt-7 flex flex-wrap gap-2">
                 <span className="rounded-full bg-brand/10 px-3 py-1.5 text-xs font-semibold text-brand">
                   {project.role}
@@ -107,7 +109,7 @@ export default async function ProjectDetailPage({
       {/* Metric strip */}
       <section className="border-b border-line bg-surface">
         <div className="container grid gap-4 py-8 sm:grid-cols-3">
-          <MetricCard label="Key indicator" value={project.kpi} />
+          <MetricCard label="Result or scope indicator" value={project.kpi} />
           <MetricCard label="Role" value={project.role} />
           <MetricCard label="Timeframe" value={project.period} />
         </div>
@@ -120,25 +122,35 @@ export default async function ProjectDetailPage({
           <div className="grid gap-10">
             <CaseSection
               icon={Gauge}
-              label="The challenge"
+              label="01 · What was the problem?"
               content={project.problem}
             />
 
             <CaseSection
               icon={Layers3}
-              label="Approach"
+              label="02 · What was my role?"
               content={project.approach}
             />
 
+            {project.decision ? <CaseSection icon={Layers3} label="03 · What did I decide?" content={project.decision} /> : null}
+
+            <article>
+              <span className="grid size-10 place-items-center rounded-2xl bg-brand/10 text-brand"><ClipboardList size={19} /></span>
+              <h2 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand">04 · What was delivered?</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {project.deliverables.map((item) => <li key={item} className="flex items-start gap-2 rounded-2xl border border-line bg-paper p-4 text-sm leading-6 text-ink"><CheckCircle2 size={16} className="mt-1 shrink-0 text-brand" />{item}</li>)}
+              </ul>
+            </article>
+
             <CaseSection
               icon={CheckCircle2}
-              label="Outcome"
+              label="05 · What changed?"
               content={project.outcome}
               highlight
             />
+            {project.evidenceNotes?.length || project.evidenceLinks?.length ? <article className="rounded-3xl border border-line bg-surface p-6"><p className="eyebrow">06 · What proves it?</p><h2 className="mt-3 text-2xl font-semibold text-ink">Evidence and validation</h2><ul className="mt-5 grid gap-3">{project.evidenceNotes?.filter((item) => item.trim()).map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted"><CheckCircle2 size={16} className="mt-1 shrink-0 text-brand" />{item}</li>)}</ul>{project.evidenceLinks?.length ? <div className="mt-5 grid gap-2 border-t border-line pt-4">{project.evidenceLinks.filter((link) => link.url.startsWith("https://")).map((link) => <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-brand hover:underline">{link.label} ↗</a>)}</div> : null}</article> : null}
+            {project.limitations?.length ? <article className="rounded-3xl border border-line p-6"><p className="eyebrow">Scope & verification</p><h2 className="mt-3 text-2xl font-semibold text-ink">What is not being claimed</h2><ul className="mt-5 grid gap-3">{project.limitations.filter((item) => item.trim()).map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted" />{item}</li>)}</ul></article> : null}
             {project.sections?.map((section, index) => <CaseSection key={section.heading} icon={index % 2 ? ClipboardList : Layers3} label={section.heading} content={section.body} />)}
-            {project.evidenceNotes?.length ? <article className="rounded-3xl border border-line bg-surface p-6"><p className="eyebrow">Evidence record</p><h2 className="mt-3 text-2xl font-semibold text-ink">What supports this case study</h2><ul className="mt-5 grid gap-3">{project.evidenceNotes.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted"><CheckCircle2 size={16} className="mt-1 shrink-0 text-brand" />{item}</li>)}</ul></article> : null}
-            {project.limitations?.length ? <article className="rounded-3xl border border-line p-6"><p className="eyebrow">Scope & verification</p><h2 className="mt-3 text-2xl font-semibold text-ink">What is not being claimed</h2><ul className="mt-5 grid gap-3">{project.limitations.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-muted"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted" />{item}</li>)}</ul></article> : null}
             {project.media?.length ? <article className="rounded-3xl border border-line bg-surface p-6"><p className="eyebrow">Project evidence</p><h2 className="mt-3 text-2xl font-semibold text-ink">Screenshots & supporting files</h2><div className="mt-5 grid gap-3 sm:grid-cols-2">{project.media.map((asset) => asset.type.startsWith("image/") ? <a key={asset.url} href={asset.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-2xl border border-line bg-paper text-sm font-semibold text-brand hover:border-brand/40"><Image src={asset.url} alt={asset.label} width={900} height={560} unoptimized className="aspect-[16/10] w-full object-cover" /><span className="block px-4 py-3">{asset.label}<span className="mt-1 block text-xs font-normal text-muted">Open full-size image</span></span></a> : <Link key={asset.url} href="/downloads/#gated-documents" className="overflow-hidden rounded-2xl border border-line bg-paper text-sm font-semibold text-brand hover:border-brand/40"><div className="grid aspect-[16/10] place-items-center bg-surface text-3xl">PDF</div><span className="block px-4 py-3">{asset.label}<span className="mt-1 block text-xs font-normal text-muted">Request document by email</span></span></Link>)}</div></article> : null}
           </div>
 
@@ -177,25 +189,12 @@ export default async function ProjectDetailPage({
 
               <div>
                 <dt className="font-semibold text-ink">
-                  Key indicator
+                  Result or scope indicator
                 </dt>
 
                 <dd className="mt-1 text-brand">{project.kpi}</dd>
               </div>
 
-              <div>
-                <dt className="font-semibold text-ink">
-                  Deliverables
-                </dt>
-
-                <dd className="mt-2 grid gap-2">
-                  {project.deliverables.map((item) => (
-                    <span key={item} className="flex items-start gap-2 text-muted">
-                      <CheckCircle2 size={14} className="mt-1 shrink-0 text-brand" /> {item}
-                    </span>
-                  ))}
-                </dd>
-              </div>
             </dl>
 
             <Button
@@ -241,9 +240,9 @@ function CaseSection({
         <Icon size={19} />
       </span>
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+      <h2 className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
         {label}
-      </p>
+      </h2>
 
       <p className="mt-3 text-xl leading-8 text-ink sm:text-2xl">
         {content}
